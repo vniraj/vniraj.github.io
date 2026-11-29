@@ -53,3 +53,16 @@ They use [reveal.js](https://revealjs.com/) with KaTeX, via `layouts/slides/sing
 `content/unlisted.md` is reachable only by its address (the `url` in its front matter): it is not in the menu,
 lists, RSS or sitemap, and tells search engines not to index it. It is **not private**: the file, and so the address
 and content, are visible in the public GitHub repo. Change `url` to retire an address that has spread too far.
+
+## arXiv digests and reading list (unlisted)
+
+Data-driven, unlisted pages at **`/reading-rp0sn0nt3/`** (prefix set in `hugo.toml` → `[permalinks]`):
+the hub, one page per digest, the reading list, a searchable index of every paper (`papers/`), and one page per
+paper summary. Nothing on the site links there; the pages are kept out of menus, lists, RSS and the sitemap and
+marked `noindex`. As with the Notes page, the address and data are public in the repo.
+
+- Data: `data/digests/*.yaml`, `data/digest_index.yaml` (generated), `data/reading_list.yaml`, `data/summaries/*.yaml`
+- PDFs: `static/digests/`, `static/summaries/` → `/digests/...pdf`, `/summaries/...pdf`
+- Templates: `content/digests/` (adapter + pages), `layouts/digests/`, `layouts/partials/digests/`
+- Schema: `docs/data_schema.md`. The Claude Code workflow files (`CLAUDE.md`, `.claude/`) are local only (git-ignored);
+  scripts in `scripts/` need `pip install pyyaml reportlab`.

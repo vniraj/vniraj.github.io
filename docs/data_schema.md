@@ -10,7 +10,7 @@ data/summaries/<arxiv_id>.yaml
 static/digests/*.pdf, static/summaries/*.pdf
 ```
 
-Hugo exposes these as `site.Data.digests` (a map keyed by filename; keys contain hyphens, so use `index`), `site.Data.digest_index`, `site.Data.reading_list` and `site.Data.summaries`.
+Hugo exposes these as `hugo.Data.digests` (a map keyed by filename; keys contain hyphens, so use `index`), `hugo.Data.digest_index`, `hugo.Data.reading_list` and `hugo.Data.summaries` (`site.Data` is deprecated since Hugo 0.156).
 
 ## 1. Conventions that apply everywhere
 
@@ -163,9 +163,9 @@ Pages for data-only digests are easiest to make with a **content adapter** (Hugo
 {{ end }}
 ```
 
-For the reading list, a plain content page (`content/reading-list.md`) with a custom layout or shortcode that ranges over `site.Data.reading_list` is enough.
+**As implemented:** `content/digests/_content.gotmpl` also makes one page per summary (path `summary-<id with . → ->`, layout `summary`); `content/digests/reading-list.md` and `papers.md` (searchable index of every digest paper) use layouts `reading-list` and `papers` in `layouts/digests/`. The hub is `layouts/digests/list.html`.
 
-URLs don't collide: PDFs are served from `/digests/<file>.pdf` (via `static/`) and the pages from `/digests/<key>/`.
+URLs don't collide: PDFs are served from `/digests/<file>.pdf` (via `static/`), and the pages from `/<prefix>/<key>/`, where `<prefix>` is the unlisted address in `hugo.toml` `[permalinks]`. Link between pages with `site.GetPage "/digests/<key>"` (see `layouts/partials/digests/url.html`), never with hard-coded URLs.
 
 
 ## 7. Validation

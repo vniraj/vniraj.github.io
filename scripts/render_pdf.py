@@ -26,7 +26,7 @@ def main():
     ap.add_argument("yaml_file")
     ap.add_argument("--out", default="static/digests/")
     a = ap.parse_args()
-    d = yaml.safe_load(open(a.yaml_file))
+    d = yaml.safe_load(open(a.yaml_file, encoding="utf-8"))
     if "arxiv_id" in d and "gist" in d:  # single-paper summary
         out_dir = a.out if a.out != "static/digests/" else "static/summaries/"
         os.makedirs(out_dir, exist_ok=True)

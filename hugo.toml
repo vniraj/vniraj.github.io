@@ -11,6 +11,13 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy"]
 ignoreErrors = ["error-disable-taxonomy"]
 
+# Unlisted arXiv digests / reading list (content/digests/). Change the prefix to retire an address.
+[permalinks]
+  [permalinks.section]
+    digests = "/reading-rp0sn0nt3/"
+  [permalinks.page]
+    digests = "/reading-rp0sn0nt3/:contentbasename/"
+
 [params]
   description = "Vinayak Niraj — PhD student in Statistics at the University of Warwick, working on stochastic processes and sampling algorithms."
   favicon = "images/favicon.svg"

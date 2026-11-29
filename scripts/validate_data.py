@@ -33,7 +33,7 @@ def check_html(where, s):
 
 def check_digest(path):
     key = os.path.basename(path)[:-5]
-    d = yaml.safe_load(open(path))
+    d = yaml.safe_load(open(path, encoding="utf-8"))
     w = key
     for f in ("date", "kind", "title", "subtitle", "pdf", "quote", "preamble", "sections", "closing"):
         if f not in d:
@@ -95,7 +95,7 @@ def check_digest(path):
 
 
 def check_reading_list(path):
-    rl = yaml.safe_load(open(path))
+    rl = yaml.safe_load(open(path, encoding="utf-8"))
     ids = {}
     digests = {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(DATA, "digests", "*.yaml"))}
     if not DATE.match(str(rl.get("updated", ""))):
@@ -127,7 +127,7 @@ def main():
     if os.path.exists(rl):
         check_reading_list(rl)
     for p in sorted(glob.glob(os.path.join(DATA, "summaries", "*.yaml"))):
-        s = yaml.safe_load(open(p))
+        s = yaml.safe_load(open(p, encoding="utf-8"))
         for f in ("arxiv_id", "title", "authors", "score", "date", "pdf", "gist", "sections"):
             if f not in s:
                 err(os.path.basename(p), f"missing '{f}'")
@@ -136,7 +136,7 @@ def main():
         sys.exit(1)
     if "--check" not in sys.argv:
         index.sort(key=lambda x: (x["date"], x["file"]), reverse=True)
-        with open(os.path.join(DATA, "digest_index.yaml"), "w") as f:
+        with open(os.path.join(DATA, "digest_index.yaml"), "w", encoding="utf-8") as f:
             yaml.safe_dump(index, f, sort_keys=False, allow_unicode=True, width=1000)
     print(f"OK: {len(index)} digests valid" + ("" if "--check" in sys.argv else "; digest_index.yaml rebuilt"))
 

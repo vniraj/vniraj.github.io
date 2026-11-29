@@ -1,0 +1,5 @@
+<nav class="dg-crumbs">
+  {{- with site.GetPage "/digests" }}<a href="{{ .RelPermalink }}">← Digests</a>{{ end }} ·
+  {{- with site.GetPage "/digests/reading-list" }} <a href="{{ .RelPermalink }}">Reading list</a>{{ end }} ·
+  {{- with site.GetPage "/digests/papers" }} <a href="{{ .RelPermalink }}">All papers</a>{{ end }}
+</nav>

@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{- $rl := hugo.Data.reading_list -}}
+<content>
+  {{ partial "digests/crumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with $rl }}
+  <p class="dg-muted">Updated {{ .updated }}. To read: high priority first, then oldest first.</p>
+
+  <h2>Reading now</h2>
+  {{- with .reading }}
+  <ul class="dg-list">{{ range . }}{{ partial "digests/rl-entry.html" . }}{{ end }}</ul>
+  {{- else }}<p class="dg-muted">Nothing in progress.</p>{{ end }}
+
+  <h2>To read</h2>
+  {{- with .to_read }}
+  {{- $all := . }}
+  <ul class="dg-list">
+    {{- range $p := slice "high" "normal" "someday" }}
+    {{- range sort (where $all "priority" $p) "added" }}{{ partial "digests/rl-entry.html" . }}{{ end }}
+    {{- end }}
+  </ul>
+  {{- else }}<p class="dg-muted">Empty.</p>{{ end }}
+
+  <h2>Read</h2>
+  {{- with .read }}
+  <ul class="dg-list">{{ range sort . "finished" "desc" }}{{ partial "digests/rl-entry.html" . }}{{ end }}</ul>
+  {{- else }}<p class="dg-muted">Nothing finished yet.</p>{{ end }}
+  {{- else }}
+  <p>No reading list yet (<code>data/reading_list.yaml</code>).</p>
+  {{- end }}
+</content>
+{{ end }}
