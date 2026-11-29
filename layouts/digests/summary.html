@@ -5,8 +5,7 @@
   <h1>{{ $s.title | safeHTML }}</h1>
   <p class="dg-muted">{{ partial "digests/score.html" $s.score }} · {{ delimit $s.authors ", " }}
     · <a href="{{ with $s.url }}{{ . }}{{ else }}https://arxiv.org/abs/{{ $s.arxiv_id }}{{ end }}">arXiv:{{ $s.arxiv_id }}</a>
-    {{- with $s.venue }} · {{ . }}{{ end }} · summary written {{ $s.date }}
-    {{- with $s.pdf }} · <a href="{{ printf "summaries/%s" . | relURL }}">PDF</a>{{ end }}</p>
+    {{- with $s.venue }} · {{ . }}{{ end }} · summary written {{ $s.date }}</p>
 
   <h2>At a glance</h2>
   <p>{{ $s.gist | safeHTML }}</p>

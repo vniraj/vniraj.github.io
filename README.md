@@ -62,7 +62,7 @@ paper summary. Nothing on the site links there; the pages are kept out of menus,
 marked `noindex`. As with the Notes page, the address and data are public in the repo.
 
 - Data: `data/digests/*.yaml`, `data/digest_index.yaml` (generated), `data/reading_list.yaml`, `data/summaries/*.yaml`
-- PDFs: `static/digests/`, `static/summaries/` → `/digests/...pdf`, `/summaries/...pdf`
+- HTML only: no PDFs are generated or stored for digests, summaries or the reading list
 - Templates: `content/digests/` (adapter + pages), `layouts/digests/`, `layouts/partials/digests/`
 - Schema: `docs/data_schema.md`. The Claude Code workflow files (`CLAUDE.md`, `.claude/`) are local only (git-ignored);
-  scripts in `scripts/` need `pip install pyyaml reportlab`.
+  scripts in `scripts/` need `pip install pyyaml`.

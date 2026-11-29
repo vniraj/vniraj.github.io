@@ -27,15 +27,15 @@ def check_html(where, s):
     for tag in re.findall(r"</?\s*([a-zA-Z]+)", s):
         if tag.lower() not in ALLOWED_TAGS:
             err(where, f"disallowed tag <{tag}>")
-    if "<super>" in s or "<link" in s:
-        err(where, "ReportLab markup left in HTML (use <sup>, <a href>)")
+    if re.search(r"\.pdf\b", s, re.I):
+        err(where, "no PDF links: digests and summaries are HTML only")
 
 
 def check_digest(path):
     key = os.path.basename(path)[:-5]
     d = yaml.safe_load(open(path, encoding="utf-8"))
     w = key
-    for f in ("date", "kind", "title", "subtitle", "pdf", "quote", "preamble", "sections", "closing"):
+    for f in ("date", "kind", "title", "subtitle", "quote", "preamble", "sections", "closing"):
         if f not in d:
             err(w, f"missing '{f}'")
     if not DATE.match(str(d.get("date", ""))):
@@ -88,8 +88,8 @@ def check_digest(path):
     cl = d.get("closing") or {}
     check_html(f"{w}.closing.near_misses", cl.get("near_misses"))
     check_html(f"{w}.closing.pivot_ideas", cl.get("pivot_ideas"))
-    if not os.path.exists(os.path.join(ROOT, "static", "digests", d.get("pdf", ""))):
-        print(f"note: {w}: PDF {d.get('pdf')} not found in static/digests/ (fine if PDFs are not kept)")
+    if "pdf" in d:
+        err(w, "'pdf' is no longer used (digests are HTML only); remove it")
     return {"file": key, "date": str(d.get("date")), "kind": d.get("kind"), "title": d.get("title"),
             "top_paper": best[0] if best else None, "n_papers": n}
 
@@ -117,6 +117,8 @@ def check_reading_list(path):
             dg = (e.get("source") or {}).get("digest")
             if dg and dg not in digests:
                 err(w, f"source.digest '{dg}' has no data/digests/{dg}.yaml")
+            if "summary_pdf" in e:
+                err(w, "'summary_pdf' is no longer used; the summary page is linked automatically")
             if bucket == "read" and "finished" not in e:
                 err(w, "read entries need 'finished'")
 
@@ -128,9 +130,11 @@ def main():
         check_reading_list(rl)
     for p in sorted(glob.glob(os.path.join(DATA, "summaries", "*.yaml"))):
         s = yaml.safe_load(open(p, encoding="utf-8"))
-        for f in ("arxiv_id", "title", "authors", "score", "date", "pdf", "gist", "sections"):
+        for f in ("arxiv_id", "title", "authors", "score", "date", "gist", "sections"):
             if f not in s:
                 err(os.path.basename(p), f"missing '{f}'")
+        if "pdf" in s:
+            err(os.path.basename(p), "'pdf' is no longer used (summaries are HTML only)")
     if errors:
         print("\n".join("ERROR " + e for e in errors))
         sys.exit(1)

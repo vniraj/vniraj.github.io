@@ -45,8 +45,7 @@
     {{- range $key, $s := . }}
     {{- with site.GetPage (printf "/digests/summary-%s" (replace $key "." "-")) }}
     <li><a href="{{ .RelPermalink }}">{{ $s.title | safeHTML }}</a> {{ partial "digests/score.html" $s.score }}<br>
-      <span class="dg-meta">{{ delimit $s.authors ", " }} · written {{ $s.date }}
-        · <a href="{{ printf "summaries/%s" $s.pdf | relURL }}">PDF</a></span></li>
+      <span class="dg-meta">{{ delimit $s.authors ", " }} · written {{ $s.date }}</span></li>
     {{- end }}
     {{- end }}
   </ul>
@@ -61,7 +60,7 @@
     <li>
       <a href="{{ $url }}"><strong>{{ .title }}</strong></a>
       {{- if eq .kind "catch-up" }} <span class="badge kind">catch-up</span>{{ end }}
-      <span class="dg-meta">· {{ .n_papers }} papers{{ with $d.pdf }} · <a href="{{ printf "digests/%s" . | relURL }}">PDF</a>{{ end }}</span>
+      <span class="dg-meta">· {{ .n_papers }} papers</span>
       {{- range $d.sections }}{{ range .papers }}{{ if eq .arxiv_id $e.top_paper }}
       <br><span class="dg-meta">Top: {{ partial "digests/score.html" .score }} <a href="{{ $url }}#arxiv-{{ .arxiv_id }}">{{ .title | safeHTML }}</a></span>
       {{- end }}{{ end }}{{ end }}

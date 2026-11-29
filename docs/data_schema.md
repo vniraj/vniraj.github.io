@@ -1,13 +1,12 @@
 # Data schema: digests, summaries and reading list
 
-The YAML under `data/` is the source of truth. Hugo renders it, `scripts/render_pdf.py` turns it into PDFs, and `scripts/validate_data.py` enforces the rules below. If the schema changes, update this file, the validator and the templates together, and keep older files rendering.
+The YAML under `data/` is the source of truth. Hugo renders it as HTML pages, and `scripts/validate_data.py` enforces the rules below. **There are no PDFs**: no `pdf` / `summary_pdf` fields and no files in `static/digests/` or `static/summaries/` (the validator rejects `pdf` fields and `.pdf` links). If the schema changes, update this file, the validator and the templates together, and keep older files rendering.
 
 ```
 data/digests/<YYYY-MM-DD>.yaml   (catch-ups: <YYYY-MM-DD>-catchup.yaml)
 data/digest_index.yaml           (generated; newest first)
 data/reading_list.yaml
 data/summaries/<arxiv_id>.yaml
-static/digests/*.pdf, static/summaries/*.pdf
 ```
 
 Hugo exposes these as `hugo.Data.digests` (a map keyed by filename; keys contain hyphens, so use `index`), `hugo.Data.digest_index`, `hugo.Data.reading_list` and `hugo.Data.summaries` (`site.Data` is deprecated since Hugo 0.156).
@@ -28,7 +27,6 @@ date: '2026-11-16'            # arXiv mailing (announcement) date
 kind: daily                   # daily | catch-up
 title: Monday 16 November 2026
 subtitle: math.AP · math.PR · submissions 12–13 Nov
-pdf: arxiv_digest_2026-11-16.pdf   # file in static/digests/
 quote:                        # header quote shown at the top of the digest
   text: ...
   author: Sofia Kovalevskaya
@@ -88,7 +86,7 @@ to_read:                      # three status buckets; each is a list (may be emp
     digest: '2026-11-16'      # key into site.Data.digests, or null (manual / from a summary)
   why: ...                    # plain text: why it's on the list
 reading: []
-read: []                      # entries here also have finished, summary_pdf, takeaway
+read: []                      # entries here also have finished, takeaway (a summary page is linked automatically)
 ```
 
 Suggested ordering on the page: `to_read` sorted by priority (high, normal, someday) and then by `added`, oldest first. If `source.digest` is set, link to that digest page and anchor to the paper (`#arxiv-<id>`).
@@ -103,7 +101,6 @@ authors: [Francis Lörler, Stefan Oberdörster]
 venue: null                   # journal or arXiv version, if known
 score: 9
 date: '2026-11-30'            # date the summary was written
-pdf: summary_lorler_2611.30691.pdf   # file in static/summaries/
 gist: ...                     # HTML; "At a glance", 3–4 lines
 sections:                     # in this order; paragraphs are HTML strings
 - heading: Setting and main results
@@ -143,7 +140,6 @@ Pages for data-only digests are easiest to make with a **content adapter** (Hugo
 <header>
   <h1>{{ $d.title }}</h1><p>{{ $d.subtitle }}</p>
   <blockquote>“{{ $d.quote.text }}” — {{ $d.quote.author }} ({{ $d.quote.years }}), <cite>{{ $d.quote.source }}</cite></blockquote>
-  <a href="{{ printf "/digests/%s" $d.pdf | relURL }}">PDF</a>
 </header>
 <section class="preamble"><p>{{ $d.preamble | safeHTML }}</p></section>
 {{ range $d.sections }}
@@ -165,7 +161,7 @@ Pages for data-only digests are easiest to make with a **content adapter** (Hugo
 
 **As implemented:** `content/digests/_content.gotmpl` also makes one page per summary (path `summary-<id with . → ->`, layout `summary`); `content/digests/reading-list.md` and `papers.md` (searchable index of every digest paper) use layouts `reading-list` and `papers` in `layouts/digests/`. The hub is `layouts/digests/list.html`.
 
-URLs don't collide: PDFs are served from `/digests/<file>.pdf` (via `static/`), and the pages from `/<prefix>/<key>/`, where `<prefix>` is the unlisted address in `hugo.toml` `[permalinks]`. Link between pages with `site.GetPage "/digests/<key>"` (see `layouts/partials/digests/url.html`), never with hard-coded URLs.
+Pages are served from `/<prefix>/<key>/`, where `<prefix>` is the unlisted address in `hugo.toml` `[permalinks]`. Link between pages with `site.GetPage "/digests/<key>"` (see `layouts/partials/digests/url.html`), never with hard-coded URLs.
 
 
 ## 7. Validation
@@ -173,7 +169,7 @@ URLs don't collide: PDFs are served from `/digests/<file>.pdf` (via `static/`), 
 - required fields, date formats, and `kind`;
 - `arxiv_id` is a quoted string and `url` matches it;
 - ranks are 1..n and papers are sorted by score;
-- HTML uses only the allowed tags, with no ReportLab leftovers;
+- HTML uses only the allowed tags and contains no `.pdf` links, and no `pdf` / `summary_pdf` fields are present;
 - reading-list buckets have no duplicate IDs, valid priorities, and `source.digest` points at an existing file.
 
 It then rebuilds `digest_index.yaml`. Use `--check` to validate without writing.

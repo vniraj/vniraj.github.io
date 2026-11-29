@@ -13,6 +13,5 @@
   </span>
   <br>{{ .why }}
   {{- with .takeaway }}<br><strong>Takeaway.</strong> {{ . }}{{ end }}
-  {{- with .summary_pdf }}<br><a href="{{ printf "summaries/%s" . | relURL }}">Summary PDF</a>{{ end }}
-  {{- with site.GetPage (printf "/digests/summary-%s" (replace $e.arxiv_id "." "-")) }} · <a href="{{ .RelPermalink }}">summary page</a>{{ end }}
+  {{- with site.GetPage (printf "/digests/summary-%s" (replace $e.arxiv_id "." "-")) }}<br><a href="{{ .RelPermalink }}">Read the summary</a>{{ end }}
 </li>
