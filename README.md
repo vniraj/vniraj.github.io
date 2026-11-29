@@ -20,7 +20,7 @@ hugo server                           # http://localhost:1313
 | Publications (shown on About and CV) | `data/publications.yaml` |
 | CV | `content/cv.md` |
 | Teaching (shown on About and CV) | `data/teaching.yaml` |
-| Photo, favicon, social preview | `static/images/` (`profile.svg`, `favicon.svg`, `share.png`) |
+| Photo, favicon | `static/images/` (`profile.svg`, `favicon.svg`). For a link-preview image, add `share.png` (1200×630) and set `params.images = ["images/share.png"]` |
 | PDFs (CV, papers, slides) | `static/files/` → served at `/files/...` |
 | Extra CSS / KaTeX | `layouts/partials/custom_head.html` |
 

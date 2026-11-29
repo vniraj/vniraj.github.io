@@ -14,7 +14,6 @@ ignoreErrors = ["error-disable-taxonomy"]
 [params]
   description = "Vinayak Niraj — PhD student in Statistics at the University of Warwick, working on stochastic processes and sampling algorithms."
   favicon = "images/favicon.svg"
-  images = ["images/share.png"]
   title = "Vinayak Niraj"
 
   # Your name exactly as it appears in author lists — it is bolded in /publications.
