@@ -1,0 +1,262 @@
+date: '2026-11-24'
+kind: catch-up
+title: Catch-up · 19–24 November 2026
+subtitle: mailings 19, 23, 24 Nov · 17 Nov not included
+pdf: arxiv_digest_catchup_2026-11-24.pdf
+quote:
+  text: "If you can't solve a problem, then there is an easier problem you can solve: find it."
+  author: George Pólya
+  years: 1887–1985
+  source: How to Solve It, 1945
+preamble: "Welcome back. The week you skipped was, naturally, the week the hypocoercivity people were busiest. Top of the pile is <b>Lörler–Oberdörster</b> (Lörler of Eberle–Lörler): Hit-and-Run analysed through second-order lifts and flow Poincaré inequalities, <i>beyond log-concavity</i>. That is your toolbox applied to a discrete-time sampler. <b>Porretta–Redaelli</b> get hypocoercive decay from the maximum principle and coupling, with nonlocal diffusions allowed. Two papers give underdamped Langevin estimates: Ye–Zhang on semigroup Hessians, and Xue Ping Wang again on Kramers–Fokker–Planck resonances, now in the large-friction limit. Lukang Sun's paper from your reading list was already revised (v2), and Lytras–Mertikopoulos revised their contractive kinetic Langevin samplers beyond global Lipschitz (2509.12031). <i>Coverage:</i> this covers the 19, 23 and 24 Nov mailings (submissions 17–18 and 19–23 Nov). The 17 Nov mailing (submissions 13–16 Nov) couldn't be retrieved and is not included."
+sections:
+- category: math.PR
+  papers:
+  - rank: 1
+    arxiv_id: '2611.30691'
+    url: "https://arxiv.org/abs/2611.30691"
+    title: Quantitative Convergence of Hit-and-Run Beyond Log-Concavity via Variational Hypocoercivity
+    authors:
+    - Francis Lörler
+    - Stefan Oberdörster
+    score: 9
+    abstract:
+    - label: Gist
+      html: Hit-and-Run (pick a random direction, resample along that line) is a standard Gibbs-type sampler whose theory has been stuck at log-concave or uniform targets.
+    - label: Result
+      html: They introduce <i>Hit-and-Langevin</i>, a continuous-time process approximating Hit-and-Run, prove its convergence via the second-order-lift and flow-Poincaré form of variational hypocoercivity, and deduce a spectral-gap lower bound for Hit-and-Run itself. This is the first substantial result beyond quasi-log-concave targets.
+    - label: For you
+      html: "This is the same move as yours: identify the sampler as (close to) a second-order lift of a reversible diffusion, then run hypocoercivity. You use the DMS modified-L<sup>2</sup> functional, they use Eberle–Lörler flow Poincaré, so this is a good side-by-side to see which constants each route gives. Two things to check: what replaces the Poincaré inequality when log-concavity fails (could a weighted Poincaré slot in, giving a <i>tempered</i> Hit-and-Run for heavy tails?), and how they pass from the continuous-time proxy to the discrete chain, which you'd need for any implemented T-BPS discretisation. Strong reading-list candidate."
+  - rank: 2
+    arxiv_id: '2611.26930'
+    url: "https://arxiv.org/abs/2611.26930"
+    title: Semigroup Hessian Estimates for Underdamped Langevin Dynamics
+    authors:
+    - Xuda Ye
+    - Zhihan Zhang
+    score: 7
+    abstract:
+    - label: Gist
+      html: Uniform-in-time bias bounds for discretised kinetic Langevin with stochastic gradients need control of second derivatives of the semigroup.
+    - label: Result
+      html: "For potentials strongly convex outside a ball with bounded second and third derivatives, and friction above an explicit threshold, ‖∇<sup>2</sup>P<sub>t</sub>f‖ decays exponentially given bounded ∇f, with dimension-free constants. The proof combines Wasserstein contraction with a Bismut–Elworthy–Li formula for degenerate noise. Application: uniform-in-time error of the stochastic-gradient UBU integrator."
+    - label: For you
+      html: "Semigroup derivative bounds are what you'd need to analyse a discretised T-BPS. This is a coupling plus BEL route, where Lukang Sun's paper (on your list) is resolvent-based. Light tails (convex outside a ball), so the heavy-tailed analogue is open; BEL needs noise, which PDMPs lack, so the coupling half is the transferable part."
+  - rank: 3
+    arxiv_id: '2611.23617'
+    url: "https://arxiv.org/abs/2611.23617"
+    title: "Error accumulation in reverse diffusion with an imperfect score: beyond path-space analyses"
+    authors:
+    - George Giapitzakis
+    - Ankur Moitra
+    - Andrej Risteski
+    - Dhruv Rohatgi
+    score: 5
+    abstract:
+    - label: Gist
+      html: Diffusion-model samplers query a learned score many times. Do score errors compound over the reverse process?
+    - label: Result
+      html: By avoiding path-space (Girsanov) analysis, error accumulation is mitigated when the target satisfies a Poincaré inequality. This is a special case of a general framework with a relaxed error metric.
+    - label: For you
+      html: Here the Poincaré inequality is the structural assumption that stops errors compounding. Under heavy tails it fails and a weighted version is the natural substitute, an open question at the generative-modelling end of your interests. Background, but it fits with the Duong–Auffenberg–Steidl paper on your list.
+  - rank: 4
+    arxiv_id: '2611.29602'
+    url: "https://arxiv.org/abs/2611.29602"
+    title: Mixing time and logarithmic Sobolev inequalities for the torus shuffle
+    authors:
+    - Chen Shang
+    score: 5
+    abstract:
+    - label: Gist
+      html: "Shuffle an n×n board by rotating a random row or column: how long until it's random?"
+    - label: Result
+      html: "Mixing time of order n<sup>3</sup> log n (Diaconis's conjecture) and log-Sobolev constant of order n<sup>−3</sup>. The method is a two-step entropy comparison: block rearrangement, then a multiscale bisection that avoids losing a log factor."
+    - label: For you
+      html: A clean example of tracking functional-inequality constants through a hierarchy without losing logs, which is the kind of bookkeeping that could tighten polynomial d-exponents. Discrete, so ideas only.
+  - rank: 5
+    arxiv_id: '2611.31180'
+    url: "https://arxiv.org/abs/2611.31180"
+    title: Polynomial mixing for 2D Ising with plus boundary conditions
+    authors:
+    - Shirshendu Ganguly
+    - Reza Gheissari
+    score: 5
+    abstract:
+    - label: Gist
+      html: "A long-standing problem: low-temperature Glauber dynamics with plus boundary, started all-minus, should equilibrate in polynomial time as the minus droplet shrinks by mean-curvature flow (Lifshitz). The best previous bound was quasi-polynomial."
+    - label: Result
+      html: Polynomial mixing at all low temperatures, via fast mixing of the interface under Dobrushin boundary conditions.
+    - label: For you
+      html: A landmark for metastability-limited mixing, conceptually close to feasible-start versus worst-case starts. Not your techniques.
+  - rank: 6
+    arxiv_id: '2611.31221'
+    url: "https://arxiv.org/abs/2611.31221"
+    title: A proof of the chemical recurrence conjecture in two dimensions
+    authors:
+    - Andrea Agazzi
+    - David F. Anderson
+    - Daniele Cappelletti
+    - Lucie Laurence
+    - Jonathan C. Mattingly
+    score: 4
+    abstract:
+    - label: Gist
+      html: Are weakly reversible chemical reaction networks, modelled as continuous-time Markov chains with polynomial rates, always positive recurrent?
+    - label: Result
+      html: Yes in d = 2, proving the chemical recurrence conjecture there.
+    - label: For you
+      html: "A hard Lyapunov-function construction for state-dependent jump rates, your adjacent \"drift methods\" interest. Read if you ever need a Lyapunov route to non-explosion or recurrence for a PDMP with polynomially growing rates."
+  - rank: 7
+    arxiv_id: '2611.27802'
+    url: "https://arxiv.org/abs/2611.27802"
+    title: Brownian Twins of Fractional Diffusion Models
+    authors:
+    - Christoph Knochenhauer
+    score: 4
+    abstract:
+    - label: Gist
+      html: Does driving a generative diffusion model with fractional (memory-carrying) noise actually help?
+    - label: Result
+      html: "In the linear-Gaussian setting, memory only changes the noise schedule. Each fractional model has a Brownian \"twin\" with identical score-matching losses."
+    - label: For you
+      html: A clean negative result on exotic noises in generative models, relevant if you pursue the PDMP-generative-model pivot.
+  - rank: 8
+    arxiv_id: '2611.27790'
+    url: "https://arxiv.org/abs/2611.27790"
+    title: L<sup>1</sup> stability of the entropy power inequality in R<sup>d</sup> without moment assumptions
+    authors:
+    - Norman El Fartass
+    - Lampros Gavalakis
+    - Ioannis Kontoyiannis
+    score: 4
+    abstract:
+    - label: Gist
+      html: "Near-equality in Shannon's entropy power inequality forces near-Gaussianity, even with no moment assumptions."
+    - label: Result
+      html: "Qualitative L<sup>1</sup> and Ruzsa-distance stability in any dimension, extending de Bruijn's identity and entropy continuity."
+    - label: For you
+      html: "\"No moment assumptions\" is heavy-tail-friendly information theory. Orientation only."
+  - rank: 9
+    arxiv_id: '2611.29020'
+    url: "https://arxiv.org/abs/2611.29020"
+    title: Wet-part doubling for log-concave probability measures
+    authors:
+    - Apostolos Giannopoulos
+    - Minas Pafis
+    score: 4
+    abstract:
+    - label: Gist
+      html: How fast does the mass of low-depth regions (Tukey depth ≤ t) grow for log-concave measures?
+    - label: Result
+      html: A near-linear doubling bound with C<sup>n</sup> constants, with examples showing no uniform linear bound.
+    - label: For you
+      html: Log-concave high-dimensional geometry. Background for the Chewi-style complexity literature.
+- category: math.AP
+  papers:
+  - rank: 1
+    arxiv_id: '2611.26851'
+    url: "https://arxiv.org/abs/2611.26851"
+    title: Hypocoercivity estimates via maximum principle in short and long time scales
+    authors:
+    - Alessio Porretta
+    - Davide Francesco Redaelli
+    score: 7
+    abstract:
+    - label: Gist
+      html: Decay and smoothing for hypoelliptic drift–diffusion operators where diffusion (local or <i>nonlocal</i>) acts only on some variables and the drift spreads it, as in kinetic Fokker–Planck or chains of oscillators.
+    - label: Result
+      html: Sharp-time-scale bounded-to-Lipschitz smoothing and exponential decay of oscillation whenever a strict supersolution (a Lyapunov function) exists. The proof uses doubling of variables, coupling, and the maximum principle in time-scaled moving frames.
+    - label: For you
+      html: "A third route to hypocoercivity besides L<sup>2</sup> functionals (yours) and flow Poincaré (Eberle–Lörler): L<sup>∞</sup>/oscillation via maximum principle plus Lyapunov. For heavy tails, Lyapunov functions are often easier to construct than functional inequalities, so this could give a TV-type exponential rate for tempered kinetic dynamics without (A0). Nonlocal diffusion in velocity is close to jump refreshment, so check whether the framework covers pure-jump velocity refresh (PDMPs)."
+  - rank: 2
+    arxiv_id: '2611.26664'
+    url: "https://arxiv.org/abs/2611.26664"
+    title: Eigenvalues and Resonances of the Kramers-Fokker-Planck Operator in the Large-Friction Limit
+    authors:
+    - Xue Ping Wang
+    score: 6
+    abstract:
+    - label: Gist
+      html: As friction γ → ∞, kinetic Langevin should reduce to overdamped Langevin. What happens to the spectrum?
+    - label: Result
+      html: No eigenvalues or resonances away from the thresholds γN. Near γk they are in bijection with those of the level-k Witten Laplacian −Δ<sub>V</sub><sup>(k)</sup>, with resonance positions down to exponentially small imaginary parts.
+    - label: For you
+      html: "A precise spectral form of \"the lift collapses onto its base\" in the high-friction limit, the opposite limit to the optimal √-acceleration regime in your rate (λ<sub>r</sub> tuned to √m). The Witten Laplacians at higher levels are the Bochner/Γ<sub>2</sub> objects behind your weighted Bochner identity. A sequel to his 10 Nov paper."
+  - rank: 3
+    arxiv_id: '2611.23902'
+    url: "https://arxiv.org/abs/2611.23902"
+    title: Constructive Trend to Equilibrium for Low-regularity Boltzmann and BGK equations
+    authors:
+    - Donghyun Lee
+    score: 5
+    abstract:
+    - label: Gist
+      html: Convergence to equilibrium for Boltzmann and BGK on the torus without Sobolev regularity, only Gaussian lower and weighted L<sup>∞</sup> upper bounds.
+    - label: Result
+      html: A finite-time estimate in which free transport controls the entropy of the local Maxwellian via microscopic entropy and dissipation. This gives polynomial then exponential decay for Boltzmann (weights m &gt; 7), and exponential decay for BGK.
+    - label: For you
+      html: "BGK, relaxation to the local Maxwellian, is the nonlinear cousin of your refresh step. \"Transport moves dissipation from velocity to position\" in an entropy setting is the mechanism the Li–Lu space-time HWI paper also isolates."
+  - rank: 4
+    arxiv_id: '2611.30703'
+    url: "https://arxiv.org/abs/2611.30703"
+    title: Kinetic transfer of regularity in any dimension from uncertainty inequalities on the real line
+    authors:
+    - Pascal Auscher
+    score: 5
+    abstract:
+    - label: Gist
+      html: "A short note: why does regularity in velocity transfer to regularity in position for kinetic equations?"
+    - label: Result
+      html: One-dimensional uncertainty (Heisenberg-type) inequalities give transfer-of-regularity inequalities in any dimension.
+    - label: For you
+      html: "Transfer from velocity to position is the core of hypocoercivity, and a slick proof of the key inequality could simplify parts of an argument like yours. It's short, so read it. Also revised from the same author: fundamental solutions to Kolmogorov–Fokker–Planck with unbounded lower-order terms (2611.02886)."
+  - rank: 5
+    arxiv_id: '2611.28932'
+    url: "https://arxiv.org/abs/2611.28932"
+    title: Weak-Weak Stability for Multi-Species Nonlocal Cross-Diffusion Systems with Endpoint Lorentz Kernels
+    authors:
+    - Ansgar Jüngel
+    - Tuan Tung Nguyen
+    - Zhiwei Sun
+    score: 4
+    abstract:
+    - label: Gist
+      html: Uniqueness and stability for multi-species nonlocal cross-diffusion with critically singular kernels.
+    - label: Result
+      html: A modulated Hellinger–interaction-energy estimate gives uniqueness, L<sup>2</sup> regularisation and exponential decay, including 2D Poisson–Nernst–Planck.
+    - label: For you
+      html: Entropy and Fisher-information bookkeeping at the endpoint of integrability. Orientation only.
+  - rank: 6
+    arxiv_id: '2611.29159'
+    url: "https://arxiv.org/abs/2611.29159"
+    title: "Principal Eigenvalues for Transport-Nonlocal Operators on Compact Manifolds: Ergodic Averages and Quotient Criteria"
+    authors:
+    - Xing Liang
+    - Lei Zhang
+    - Niansen Zhang
+    score: 4
+    abstract:
+    - label: Gist
+      html: "Transport plus nonlocal jumps on a compact manifold: when does a principal eigenvalue exist?"
+    - label: Result
+      html: Transport replaces the pointwise-max threshold by a maximal invariant average. A resolvent spectral-radius criterion, with uniquely ergodic and group-action cases.
+    - label: For you
+      html: Transport plus jump operators are PDMP generators in disguise; the ergodic-average threshold is a nice spectral heuristic. Little direct use.
+  - rank: 7
+    arxiv_id: '2611.26862'
+    url: "https://arxiv.org/abs/2611.26862"
+    title: A dynamic variational principle on phase space for Wasserstein cubic splines
+    authors:
+    - Gero Friesecke
+    - Daniel Matthes
+    score: 4
+    abstract:
+    - label: Gist
+      html: Smooth interpolation between N probability measures (cubic splines in Wasserstein space) normally needs an N·d-dimensional multi-marginal OT problem.
+    - label: Result
+      html: A phase-space (position–velocity) variational principle reduces this to dimension 2d + 1. The Monge ansatz fails.
+    - label: For you
+      html: Position–velocity lifting of a measure-valued problem, a geometric cousin of lifts. Orientation only.
+closing:
+  near_misses: "Li–Zhang, combined quasi-neutral and zero-relaxation limit of Vlasov–Poisson–Fokker–Planck (2611.29221); Randles–Wade, energy-constrained Brownian motion (2611.27594); Cho–Kim–Song–Vondraček, Dirichlet heat kernels for jump kernels blowing up at the boundary (2611.30172); Borghi, replicator–mutator particle systems via bounded Wasserstein distance (2611.24472); Disertori–Fresta–Schonlau, density of states with heavy-tailed (α-stable) correlated disorder (2611.30529). Revised: Gervais–Herda, self-consistent Vlasov–Fokker–Planck long-time behaviour (2408.16468); Hofstadler, pathwise stability of Wasserstein-contractive MCMC (2602.19119); Feng–Yang, rapid mixing of Glauber dynamics via entropic independence (2507.11031)."
+  pivot_ideas: Montanari–Subag, tight Lipschitz hardness for random polynomial equations (2611.28390), on algorithmic hardness in random landscapes; Aggarwal–Nicoletti, hydrodynamic limit of the Toda lattice (2611.23805), on integrable hydrodynamics.

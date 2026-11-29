@@ -1,0 +1,78 @@
+date: '2026-11-09'
+kind: daily
+title: Monday 9 November 2026
+subtitle: math.AP · math.PR · submissions 5–6 Nov
+pdf: arxiv_digest_2026-11-09.pdf
+quote:
+  text: It is impossible to be a mathematician without being a poet in soul.
+  author: Sofia Kovalevskaya
+  years: 1850–1891
+  source: Memoir of a Childhood
+preamble: "A <b>quiet day</b>: no PDMP, hypocoercivity or heavy-tailed sampling papers among the new submissions. From your author list, <b>Pierre Monmarché</b> revised <i>Free energy Wasserstein gradient flows and their particle counterparts: toy model, (degenerate) PL inequalities and exit times</i> (arXiv:2510.16506). The email carries no abstract for replacements, so it isn't summarised below. The new papers that touch your interests are about functional inequalities: a sharp weighted Hessian–gradient inequality, and sharp L<sup>1</sup>-Poincaré constants on cubes via a Fourier positivity trick. Also revised: Barrera–Tölle on mixing times for the stochastic p-Laplace equation (2602.00853)."
+sections:
+- category: math.AP
+  papers:
+  - rank: 1
+    arxiv_id: '2611.09009'
+    url: "https://arxiv.org/abs/2611.09009"
+    title: "Critical Resonance and the Radial Branch in Maz'ya's Weighted Hessian–Gradient Inequality"
+    authors:
+    - Suman Das
+    score: 5
+    abstract:
+    - label: Gist
+      html: "How much does the full Hessian control the gradient once both are weighted by powers of |x|? This asks for the sharp constant in Maz'ya's planar inequality ∫|∇ψ|<sup>p</sup>|x|<sup>p(γ−1)</sup> ≤ C∫|D<sup>2</sup>ψ|<sub>F</sub><sup>p</sup>|x|<sup>pγ</sup>."
+    - label: Result
+      html: Near the critical exponent (a = γ − 1 + 2/p → 0), C<sup>−1</sup> = 2<sup>p/2</sup>|a|<sup>p</sup> + O(|a|<sup>p+1</sup>), with the leading term coming from the first angular harmonics. There are explicit parameter rays where the radial value is sharp, and symmetry breaking elsewhere. The tools are an entropy identity and a homogeneous calibration.
+    - label: For you
+      html: "This is the same structure as your weighted Bochner inequality: Frobenius-norm Hessian, a power weight, and gradient control. In your Remark (I), σ = ⟨x⟩ is itself a power weight. A sharp constant in a Hessian–gradient inequality with |x|-weights is the kind of input that could tighten the M<sub>H</sub>- and K-dependence in K<sub>1</sub>. It is planar, homogeneous and unweighted by μ, though, so it is a technique to borrow (calibration, angular decomposition) rather than a ready result."
+  - rank: 2
+    arxiv_id: '2611.09428'
+    url: "https://arxiv.org/abs/2611.09428"
+    title: "Kolmogorov Obstacle Problems: Euclidean Free Boundary Regularity under a Cone Condition"
+    authors:
+    - Junkee Jeon
+    - Takwon Kim
+    - Jehan Oh
+    score: 4
+    abstract:
+    - label: Gist
+      html: Obstacle problems for Kolmogorov operators, which diffuse in one variable and transport in another. They are motivated by American options on running averages (Asian options).
+    - label: Result
+      html: Under a cone condition (strong monotonicity in the diffusive direction), the free boundary is a C<sup>1,α</sup> graph in the Euclidean sense and every point is regular. The key observation is that a Euclidean-Lipschitz boundary is flat at the intrinsic hypoelliptic scale.
+    - label: For you
+      html: Kolmogorov operators are the prototype hypoelliptic kinetic generators, the same position–velocity structure as in hypocoercivity. The intrinsic-versus-Euclidean scaling idea is nice orientation, but free-boundary regularity is far from mixing rates.
+- category: math.PR
+  papers:
+  - rank: 1
+    arxiv_id: '2611.09620'
+    url: "https://arxiv.org/abs/2611.09620"
+    title: Fourier Positivity and Sharp Poincaré Inequalities on Graphs
+    authors:
+    - Bang-Xian Han
+    - Yuan-He Wang
+    score: 5
+    abstract:
+    - label: Gist
+      html: What are the exact constants in L<sup>1</sup>-Poincaré inequalities on the discrete cube and on Poisson spaces, which govern concentration and isoperimetry there?
+    - label: Result
+      html: "The optimal dimension-free L<sup>1</sup>-Poincaré constant on the Hamming cube is √(π/2), answering Ivanisvili–Xie–Zhang. There are also sharp quadratic and pseudo-Poincaré inequalities on product Poisson spaces and abelian Cayley graphs. The method uses semigroup duality and explicit Malliavin weights, then a Fourier positivity principle: replacing coefficients by their absolute values only increases the relevant integrals."
+    - label: For you
+      html: "The semigroup-duality route to sharp, dimension-free constants is the interesting part, since dimension-free constants are exactly what your d-dependence analysis lacks. The setting is discrete and light-tailed, so there's no direct transfer to (A0). Orientation in the functional-inequality literature."
+  - rank: 2
+    arxiv_id: '2611.08601'
+    url: "https://arxiv.org/abs/2611.08601"
+    title: Gaussian fluctuations of the moderately interacting Shigesada-Kawasaki-Teramoto particle system around the mollified mean-field limit
+    authors:
+    - Florian Huber
+    score: 4
+    abstract:
+    - label: Gist
+      html: Cross-diffusion models in population dynamics (SKT) arise as mean-field limits of interacting particles. How large are the finite-N fluctuations around that limit?
+    - label: Result
+      html: The fluctuation field is tight in negative-order weighted Bessel-potential spaces. It converges in law, jointly with its martingale part, to the unique solution of a linear Ornstein–Uhlenbeck SPDE driven by the linearised SKT operator, with noise of the form div(√(2u<sub>i</sub>Θ<sub>i</sub>) dW<sub>i</sub>).
+    - label: For you
+      html: The noise intensity Θ<sub>i</sub> depends on the state, a distant cousin of tempering. This is a CLT and well-posedness result with no mixing rates, so it is mainly orientation.
+closing:
+  near_misses: "Kametaka, entropy methods for large-time profiles of time-fractional nonlinear diffusion (2611.09858); Vergara, two-sided kernel bounds for time-fractional diffusion on hyperbolic space via inverse-stable subordination (2611.09890), a heavy-tail-in-time picture; Mukherjee, sharp isoperimetry in groups of polynomial growth (2611.09443); Aoun–Brofferio–Peigné, local contraction of critical stochastic affine recursions (2611.08806), which give heavy-tailed stationary laws; Djellouli, spectral rigidity with heavy-tailed perturbations (2611.09811). Revised: Tolkovsky–Meidler–Zuk, measuring mode separation via a canonical diffusion (2605.08777), relevant to how m degrades on multimodal targets."
+  pivot_ideas: Qi, singular vortices in large deviations of currents for 2D SSEP (2611.09526), on hydrodynamic large deviations; Caponi–Di Francesco–Radici, the variational (JKO) formulation of follow-the-leader dynamics (2611.09781), on discrete transport metrics and gradient flows.

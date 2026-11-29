@@ -1,0 +1,112 @@
+date: '2026-11-26'
+kind: daily
+title: Thursday 26 November 2026
+subtitle: math.AP · math.PR · submissions 24–25 Nov
+pdf: arxiv_digest_2026-11-26.pdf
+quote:
+  text: In mathematics the art of proposing a question must be held of higher value than solving it.
+  author: Georg Cantor
+  years: 1845–1918
+  source: Doctoral thesis, 1867
+preamble: "A <b>quiet Thursday</b>, perhaps the US half of the field already carving turkey. Nothing on PDMPs or tempering. The most useful items are functional-inequality machinery: <b>weak Bakry–Émery estimates</b> on graphs (Alonso Ruiz–Baudoin–Chen), a discrete modified log-Sobolev inequality for the DLSS equation (Matthes–Schlichting), and a convergence framework for non-irreducible processes co-written by Leo Hahn, the Hahn of Eberle–Guillin–Hahn–Lörler–Michel. Revisions worth a glance (no abstracts in the email): Koval on mixing-time lower bounds for random walks on <i>heavy-tailed</i> random graphs (2608.10190), and Feng–Sauldubois–Zhang on initialisation stability of projected Langevin (2610.35369)."
+sections:
+- category: math.PR
+  papers:
+  - rank: 1
+    arxiv_id: '2611.34017'
+    url: "https://arxiv.org/abs/2611.34017"
+    title: Weak monotonicity, critical exponents, and Gagliardo-Nirenberg inequalities on weighted graphs
+    authors:
+    - Patricia Alonso Ruiz
+    - Fabrice Baudoin
+    - Li Chen
+    score: 5
+    abstract:
+    - label: Gist
+      html: On weighted graphs with anomalous (sub-Gaussian) diffusion, which Bakry–Émery-type gradient bounds survive, and what functional inequalities do they give?
+    - label: Result
+      html: Weak monotonicity of heat-kernel and ball-averaged functionals, weak Bakry–Émery estimates under sub-Gaussian heat kernel bounds (with explicit Hölder exponents in the strongly recurrent case), and resulting Gagliardo–Nirenberg, Sobolev, Nash and isoperimetric inequalities.
+    - label: For you
+      html: "A <i>weakened</i> Bakry–Émery condition is conceptually what your weighted curvature assumption (A2), σ<sup>2</sup>∇<sup>2</sup>U ⪰ −K, does in the continuum: curvature only in a rescaled sense. Their \"weak BE ⇒ functional inequalities\" pipeline is worth seeing as a template. Discrete setting, so ideas rather than results."
+  - rank: 2
+    arxiv_id: '2611.34034'
+    url: "https://arxiv.org/abs/2611.34034"
+    title: "Stochastic extinction: convergence in distribution"
+    authors:
+    - Michel Benaïm
+    - Leo Hahn
+    - Oliver Tough
+    score: 5
+    abstract:
+    - label: Gist
+      html: "Some Markov processes converge to invariant laws on lower-dimensional sets, such as species extinction or fluid laminarisation. Irreducibility fails, so standard ergodic theory doesn't apply."
+    - label: Result
+      html: A general framework for convergence in distribution to such singular invariant laws, with assumptions checkable via stochastic persistence/extinction theory (Lyapunov-type average growth rates). Examples include noisy Lorenz, Rosenzweig–MacArthur and 2D Kolmogorov systems.
+    - label: For you
+      html: "Lyapunov and persistence methods for degenerate, non-irreducible dynamics are your adjacent \"drift methods\" interest. Hahn's co-authorship links this to the flow-Poincaré group. Qualitative (no rates), so background reading."
+  - rank: 3
+    arxiv_id: '2611.34193'
+    url: "https://arxiv.org/abs/2611.34193"
+    title: Generic non-convergence of low-temperature Ising Glauber dynamics on Z<sup>2</sup>
+    authors:
+    - Jonas Köppl
+    - Yannic Steenbeck
+    score: 4
+    abstract:
+    - label: Gist
+      html: From a translation-invariant start, does low-temperature 2D Ising Glauber dynamics converge?
+    - label: Result
+      html: "Generically (in the Baire sense) no: both phases appear as subsequential limits, even with large initial magnetisation. This partly answers a question of Liggett."
+    - label: For you
+      html: "A striking \"initial condition matters\" result, the infinite-volume extreme of feasible-start thinking. Orientation only."
+  - rank: 4
+    arxiv_id: '2611.33258'
+    url: "https://arxiv.org/abs/2611.33258"
+    title: Simultaneous coordinate-wise Wasserstein central limit theorem in high dimensions
+    authors:
+    - Yuanlong Ruan
+    score: 4
+    abstract:
+    - label: Gist
+      html: Dimension-free Wasserstein CLT bounds for sums of independent vectors with four moments, with one coupling working for all eigen-coordinate projections.
+    - label: Result
+      html: Proves a conjecture of Fang et al. and sharpens the constant. The proof uses stochastic localisation, Hermite expansions and exchangeable pairs, and extends to Hilbert spaces.
+    - label: For you
+      html: Stochastic localisation again (after Klartag–Lehec yesterday); dimension-free constants are the theme. Orientation only.
+- category: math.AP
+  papers:
+  - rank: 1
+    arxiv_id: '2611.34197'
+    url: "https://arxiv.org/abs/2611.34197"
+    title: "The confined discrete DLSS equation: gradient flow structure and long-time asymptotics"
+    authors:
+    - Daniel Matthes
+    - André Schlichting
+    score: 5
+    abstract:
+    - label: Gist
+      html: A structure-preserving discretisation of the fourth-order DLSS (quantum drift-diffusion) equation that keeps its entropy decay.
+    - label: Result
+      html: A discrete Carrillo–Toscani splitting gives a gradient-flow structure for relative entropy in a combined diffusive and transport metric, global positive solutions, and exponential entropy decay to a discrete Gaussian via a <i>discrete modified log-Sobolev inequality</i>, with a rate converging to the continuum one as the mesh is refined.
+    - label: For you
+      html: A worked example of carrying a functional-inequality rate through discretisation without loss as h → 0, which is exactly the issue for a discretised T-BPS or tempered Langevin. Also an instance of a gradient flow in a <i>combined</i> metric, loosely like your lift structure. Technique-level relevance.
+  - rank: 2
+    arxiv_id: '2611.34679'
+    url: "https://arxiv.org/abs/2611.34679"
+    title: Boundary Observability for a Class of Degenerate Kolmogorov-Type Equations in a Cylindrical Domain
+    authors:
+    - Dong-Hui Yang
+    - Mengze Gu
+    - Yuanzhi Zhou
+    - Ghadir Shokor
+    score: 4
+    abstract:
+    - label: Gist
+      html: Control theory for kinetic Kolmogorov equations whose velocity diffusion degenerates at the boundary.
+    - label: Result
+      html: A quantitative boundary observability inequality via separation of variables and Carleman estimates for the degenerate dual operator.
+    - label: For you
+      html: Degenerate velocity diffusion of the form x<sub>2</sub><sup>α</sup>, a position-dependent diffusion coefficient, is a distant echo of tempering. Different questions.
+closing:
+  near_misses: Wang–Zhang, spectral bounds of cooperative nonlocal dispersal systems (2611.33573); Gwiazda et al., weak–strong stability for pressureless Euler via generalised Young measures (2611.34227); Barki–Gupta–Qiu, a Rellich inequality on the sphere with sharp dimensional asymptotics (2611.34822); Rincón–Delgadillo, efficient ratio-of-uniforms sampling (2611.33533), an exact-sampling curiosity; Dahya, genericity of measure-preserving flows among bi-stochastic semigroups (2611.34317).
+  pivot_ideas: Gu–Quastel–Xian, height covariance in the directed landscape (2611.33444), on KPZ universality; Costa et al., branching constructions for nonlinear Hawkes processes (2611.34589), on self-exciting point processes.

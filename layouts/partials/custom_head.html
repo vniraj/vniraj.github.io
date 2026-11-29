@@ -29,3 +29,7 @@
     {left: '\(', right: '\)', display: false},
     {left: '\[', right: '\]', display: true}]});"></script>
 {{- end }}
+
+{{- if .Params.noindex }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}

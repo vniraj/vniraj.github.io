@@ -1,0 +1,144 @@
+date: '2026-11-04'
+kind: daily
+title: Wednesday 4 November 2026
+subtitle: math.AP · math.PR · submissions 2–3 Nov
+pdf: arxiv_digest_2026-11-04.pdf
+quote:
+  text: Mathematics is the art of giving the same name to different things.
+  author: Henri Poincaré
+  years: 1854–1912
+  source: Science and Method, 1908
+preamble: "A <b>strong day</b>. Jianfeng Lu has two papers squarely in your area: with Yinchen Luo, <b>Rényi mixing bounds for underdamped Langevin, BPS and Zig-Zag via L<sup>2</sup> hypocoercivity</b> (the Lu–Luo of the gap-shifted corrector you use), and with Bowen Li a <b>space-time HWI inequality</b> for kinetic equations. Together they push the modified-L<sup>2</sup> / space-time programme towards entropy and Rényi divergences, which is exactly where the χ<sup>2</sup> step in your mixing corollary is weakest. Also worth noting: Leake–Li extend the <i>Bochner method</i> for spectral gaps of block dynamics, and a small cluster on multimodal and kinetic/active-particle models."
+sections:
+- category: math.AP
+  papers:
+  - rank: 1
+    arxiv_id: '2611.04831'
+    url: "https://arxiv.org/abs/2611.04831"
+    title: Space-Time HWI Inequalities and the Wasserstein Current for Kinetic Equations
+    authors:
+    - Bowen Li
+    - Jianfeng Lu
+    score: 9
+    abstract:
+    - label: Gist
+      html: How fast does kinetic Langevin forget a bad start, measured in relative entropy rather than L<sup>2</sup>? An entropic version of the space-time Poincaré approach.
+    - label: Result
+      html: "A space-time analogue of the Otto–Villani HWI inequality for controlled kinetic equations with semiconvex confinement; the key step is a differential comparison inequality for the <i>Wasserstein current</i>, capturing how dissipation transfers from velocity to position. Along Langevin this gives a kinetic EVI and, under a spatial Talagrand inequality, a boundary-free space-time log-Sobolev inequality with the optimal T<sup>−2</sup> short-time constant: entropy decays for every friction and every finite-entropy start, cubically at short times and exponentially at long times."
+    - label: For you
+      html: "This is the entropic counterpart of the Albritton et al. / Cao–Lu–Wang / Eberle–Lörler line you build on, and it removes the need for a χ<sup>2</sup>-controlled start, the weakest step in your mixing corollary. The assumptions (semiconvexity, Talagrand) are light-tailed, so the open questions are whether a weighted Talagrand inequality with weight σ can replace them, and whether a PDMP analogue of the Wasserstein current exists for T-BPS; Monmarché–Wang's entropic PDMP paper is the natural bridge."
+  - rank: 2
+    arxiv_id: '2611.03856'
+    url: "https://arxiv.org/abs/2611.03856"
+    title: On uniqueness of probability solutions to one-dimensional Fokker-Planck-Kolmogorov equations
+    authors:
+    - Vladimir I. Bogachev
+    - Stanislav V. Shaposhnikov
+    score: 4
+    abstract:
+    - label: Gist
+      html: "A short note: when is the probability solution of a 1D Fokker–Planck–Kolmogorov equation with time-dependent drift unique?"
+    - label: Result
+      html: New sufficient conditions for uniqueness in this setting (the abstract gives no further detail).
+    - label: For you
+      html: "Uniqueness of probability solutions is the measure-side face of your core question: if a nice class is a core for the generator, probability solutions are unique. Only 1D and time-dependent, so mainly useful as a pointer into the Bogachev–Krylov–Röckner–Shaposhnikov literature if you ever need uniqueness of invariant measures for the tempered Langevin base process with unbounded σ<sup>2</sup>."
+  - rank: 3
+    arxiv_id: '2611.03865'
+    url: "https://arxiv.org/abs/2611.03865"
+    title: Stationary distribution of active Brownian particles in a bounded domain
+    authors:
+    - Alexandra Tzella
+    - Daniel Loghin
+    - David J. Needham
+    - Jacques Vanneste
+    score: 4
+    abstract:
+    - label: Gist
+      html: Self-propelled particles (constant speed, diffusing orientation) pile up at walls; what does their stationary density look like?
+    - label: Result
+      html: The density has a regular bulk part and a singular boundary part, exchanging mass through capture and re-entry; a similarity solution near turning points shows the bulk density is singular there, and matched asymptotics describe how small spatial diffusion regularises it, checked numerically.
+    - label: For you
+      html: Active Brownian particles are a constant-speed kinetic process, close to BPS with fixed |v|; the boundary pile-up is the phenomenon you would face for PDMP samplers on constrained domains. Formal asymptotics with no rates, so orientation only.
+  - rank: 4
+    arxiv_id: '2611.04655'
+    url: "https://arxiv.org/abs/2611.04655"
+    title: Long-time behaviour and bifurcation analysis of a non-reciprocal two-species aggregation-diffusion system on the torus
+    authors:
+    - Benjamin Gess
+    - Paul Nikolaev
+    score: 4
+    abstract:
+    - label: Gist
+      html: "Two species chasing each other (antisymmetric cross-interaction) on the 1D torus: when do they mix uniformly, and when do patterns appear?"
+    - label: Result
+      html: Non-reciprocity enlarges the linear stability region; for weak self-interaction an entropy argument gives exponential convergence with a condition independent of the cross-interaction; instability occurs via a Hopf bifurcation with an explicit cubic coefficient.
+    - label: For you
+      html: "A nonlinear echo of the principle behind lifts: the antisymmetric (non-reversible) part does not damage entropy decay and can stabilise. Little to borrow technically."
+- category: math.PR
+  papers:
+  - rank: 1
+    arxiv_id: '2611.03921'
+    url: "https://arxiv.org/abs/2611.03921"
+    title: Rényi mixing bounds for kinetic samplers via L<sup>2</sup> hypocoercivity
+    authors:
+    - Jianfeng Lu
+    - Yinchen Luo
+    score: 10
+    abstract:
+    - label: Gist
+      html: How long do underdamped Langevin, the BPS and Zig-Zag need from a poor start? Converting L<sup>2</sup> decay directly costs time linear in the initial divergence.
+    - label: Result
+      html: For targets satisfying a log-Sobolev inequality with ∇<sup>2</sup>U bounded below (and above, for Zig-Zag), Rényi-2 divergence decays exponentially at a rate depending on the initial divergence R; tuning friction or refresh rate to R gives mixing time of order √(R log R). This is sharp for BPS and Zig-Zag on a 1D Gaussian, and Gaussian examples show strong convexity alone gives no uniform Zig-Zag bound.
+    - label: Key idea
+      html: Use the log-Sobolev inequality for the position target in place of the spectral gap inside the L<sup>2</sup> hypocoercivity argument.
+    - label: For you
+      html: "This is the most direct extension of T-BPS in sight. Your corollary gives time ν<sup>−1</sup> log χ<sup>2</sup>, linear in R = O(d) from a feasible start; their mechanism would cut that factor to √(R log R) and improve the d<sup>6</sup> exponent. Heavy tails rule out LSI, but weighted log-Sobolev-type inequalities exist for Cauchy-type and convex measures (Bobkov–Ledoux), so the natural next step is a weighted LSI version of your Theorem with an R-dependent refresh rate. Watch this pair: they could also do a tempered version themselves."
+  - rank: 2
+    arxiv_id: '2611.05228'
+    url: "https://arxiv.org/abs/2611.05228"
+    title: "Beyond the Bochner Method: Optimal Spectral Gaps for Block Dynamics of Spin Systems like the O(N) Model"
+    authors:
+    - Jonathan Leake
+    - Anqi Li
+    score: 6
+    abstract:
+    - label: Gist
+      html: Spectral gaps for (block) Glauber dynamics on spin systems with possibly continuous spins, from local to global.
+    - label: Result
+      html: Given a nonnegative matrix A of local spectral bounds with λ<sub>max</sub>(A) &lt; 1, sharp global gap bounds for block dynamics (attained by the Gaussian with covariance (I−A)<sup>−1</sup>), via an abstract inequality for orthogonal projections that extends the Bochner method; applications include an explicit gap for O(N)-model Glauber dynamics with couplings of either sign.
+    - label: For you
+      html: Their Bochner method is a Γ<sub>2</sub>-style argument recast as a Hilbert-space projection inequality. That abstraction might give a cleaner route to your weighted Bochner inequality, or a coordinate-wise or block version of the T-BPS analysis. Reversible and Gibbs-type, so no competition.
+  - rank: 3
+    arxiv_id: '2611.03773'
+    url: "https://arxiv.org/abs/2611.03773"
+    title: Multi-modal Laplace-based sampling
+    authors:
+    - Maxime Egéa
+    - Hanyue Gu
+    - Daniel Rudolf
+    - Björn Sprungk
+    score: 5
+    abstract:
+    - label: Gist
+      html: Posteriors in small-noise or large-data regimes concentrate around several modes; a Gaussian mixture centred at the local minima of the potential is a cheap global proposal.
+    - label: Result
+      html: Non-asymptotic Hellinger bounds of order n<sup>−1/2</sup> with polynomial dimension dependence, plus asymptotics for importance sampling effective sample size and independent Metropolis–Hastings acceptance, autocorrelation and spectral gap.
+    - label: For you
+      html: Complementary to T-BPS on multimodal targets, where your rate degrades through m. The Laplace mixture is a natural feasible-start initialisation, but your corollary needs χ<sup>2</sup> control, which Hellinger bounds do not give — a small open bridging question. Light-tailed concentration setting.
+  - rank: 4
+    arxiv_id: '2611.05256'
+    url: "https://arxiv.org/abs/2611.05256"
+    title: Weak solutions to granular medium equations via stochastic particle approximations
+    authors:
+    - Łukasz Wodnicki
+    score: 4
+    abstract:
+    - label: Gist
+      html: Particle approximations for granular-medium equations with porous-medium diffusion (m &gt; 1).
+    - label: Result
+      html: Weak existence of the associated McKean–Vlasov SDEs in any dimension, for nonconvex potentials of polynomial growth, with nonlinear diffusion generated by density-dependent noise and initial data of finite entropy but infinite energy.
+    - label: For you
+      html: State-dependent noise intensity is the nonlinear cousin of tempering, though here it depends on density, not position. Existence only, no rates.
+closing:
+  near_misses: Castro–Zuniga, sharp weighted Hardy inequalities via a ground-state representation (2611.03860) — a technique for sharp weighted constants; Lin–Ikeda, weighted fractional commutators with ⟨x⟩<sup>2m</sup> weights (2611.04247); Bui–Ly, maximal operators for exponential and Laguerre measures (2611.04250); Li–Liu, propagation of chaos for 3D Coulomb Brownian particles (2611.04495); Lambley–Sullivan–Taylor, Onsager–Machlup functionals of angular central Gaussians (2611.04781); Brown–Rosenthal–Zhou, Markov chain CLTs (2609.07819, revised); Mironov, mixing of the random-pair Monte shuffle (2611.03959).
+  pivot_ideas: Debussche–Hug–Mémin (2611.05050) and Moneyron (2611.04739) — transport noise and location uncertainty in stochastic fluid models, a homogenisation-flavoured route into SPDE; Ding–Huang–Yang, exponential decay for the 2D Heisenberg model (2611.04908), and Leake–Li — continuous-spin statistical mechanics and spectral independence for Gibbs samplers.

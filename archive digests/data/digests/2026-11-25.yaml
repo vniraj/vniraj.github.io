@@ -1,0 +1,125 @@
+date: '2026-11-25'
+kind: daily
+title: Wednesday 25 November 2026
+subtitle: math.AP · math.PR · submissions 23–24 Nov
+pdf: arxiv_digest_2026-11-25.pdf
+quote:
+  text: It is impossible to be a mathematician without being a poet in soul.
+  author: Sofia Kovalevskaya
+  years: 1850–1891
+  source: Memoir of a Childhood
+preamble: "math.AP spent the day on fluids, so math.PR carries the listing. The pick is <b>Bou-Rabee</b>: randomising HMC's integration time removes resonances and gives a <b>√κ speed-up</b> beyond Gaussians, the discrete-time cousin of the square-root acceleration from lifts. A small plot twist: last week we covered the 2D chemical recurrence conjecture, and today <b>Cappelletti–Cuniberti</b> claim the whole thing in every dimension. Klartag–Lehec give a short proof of the slicing theorem with an explicit constant. From your author list, <b>Guillin</b> revised <i>Cutoff beyond non-negative curvature</i> with Fathi and Labbé (2610.26019); no abstract in the email, but cutoff and curvature together is squarely adjacent to your interests. Also revised: Ramil, two-sided estimates for kinetic Fokker–Planck (2209.02378)."
+sections:
+- category: math.PR
+  papers:
+  - rank: 1
+    arxiv_id: '2611.32322'
+    url: "https://arxiv.org/abs/2611.32322"
+    title: "Breaking Resonance: Square-root acceleration for Metropolis-adjusted randomized Hamiltonian Monte Carlo"
+    authors:
+    - Nawaf Bou-Rabee
+    score: 7
+    abstract:
+    - label: Gist
+      html: "HMC with a fixed integration time can fail to mix because trajectories resonate with the target's oscillations. Does randomising the time cure it, provably, for a practical Metropolis-adjusted sampler?"
+    - label: Result
+      html: "Metropolis-adjusted HMC (velocity Verlet) with any \"non-resonant\" random-time law (uniform, exponential, triangular) mixes from a warm start in a condition-number-free number of transitions. That gives √(κd) + √L<sub>H</sub>(d/m)<sup>3/4</sup> gradient evaluations for strongly log-concave targets, the first √κ bound beyond Gaussians. The proof turns relative-entropy contraction of the unadjusted proposal into a conductance bound."
+    - label: For you
+      html: "Exponential integration times are exactly what makes randomised HMC a discretisation of kinetic Langevin or BPS-type refresh dynamics, so this is the algorithmic face of the Eberle–Lörler √ acceleration your λ<sub>r</sub> ∼ √m tuning exploits. Two angles to check: the Fourier non-resonance condition as a design principle for <i>random refresh-time laws</i> in T-BPS, and the entropy-to-conductance step as a route from continuous-time rates like yours to a Metropolised implementation. Strongly log-concave only, so heavy tails are untouched. Reading-list candidate."
+  - rank: 2
+    arxiv_id: '2611.32328'
+    url: "https://arxiv.org/abs/2611.32328"
+    title: A note on slicing
+    authors:
+    - Boaz Klartag
+    - Joseph Lehec
+    score: 5
+    abstract:
+    - label: Gist
+      html: "Bourgain's slicing problem (does every convex body of volume one have a hyperplane section of volume bounded below?) was recently resolved, and this gives a short proof with an explicit constant, L<sub>K</sub> ≤ √(5/π)."
+    - label: Method
+      html: "The Chen–Klartag strong thin-shell inequality plus an entropy estimate along Eldan's stochastic localisation."
+    - label: For you
+      html: Stochastic localisation and thin shell are now standard tools behind Poincaré constants of log-concave measures (KLS) and hence behind Chewi-style complexity bounds. Short and clean, so a good way to learn the technique. Not heavy-tailed.
+  - rank: 3
+    arxiv_id: '2611.32819'
+    url: "https://arxiv.org/abs/2611.32819"
+    title: Positive recurrence of weakly reversible stochastic reaction networks with mass-action kinetics
+    authors:
+    - Daniele Cappelletti
+    - Giulio Cuniberti
+    score: 5
+    abstract:
+    - label: Gist
+      html: "The chemical recurrence conjecture: is every weakly reversible mass-action reaction network non-explosive and positive recurrent?"
+    - label: Result
+      html: "Yes, in every dimension, via an explicit Lyapunov function: the exponential of a weighted molecule count, corrected by a bounded path-dependent term for scarce species, with fast and slow steps counted separately."
+    - label: For you
+      html: "This would supersede last week's 2D proof (Agazzi et al.). It's a masterclass in building Lyapunov functions for state-dependent polynomial jump rates, your \"drift methods\" interest. If you ever need non-explosion or recurrence for a PDMP with growing rates beyond your linear-flow argument, the fast/slow-step bookkeeping is the idea to borrow."
+  - rank: 4
+    arxiv_id: '2611.31712'
+    url: "https://arxiv.org/abs/2611.31712"
+    title: Spectral characterizations of sub-Gaussian heat kernel bounds
+    authors:
+    - Phanuel Mariano
+    - Jing Wang
+    score: 4
+    abstract:
+    - label: Gist
+      html: Do Faber–Krahn plus Dirichlet-eigenvalue bounds on balls characterise sub-Gaussian heat kernel upper bounds?
+    - label: Result
+      html: "No: a planar counterexample where bottom-of-spectrum scales like r<sup>−2</sup> but mean exit times scale like r<sup>3</sup>. They also give a new characterisation via the first Dirichlet eigenpair."
+    - label: For you
+      html: A reminder that spectral information on balls misses anisotropic time scales, loosely the issue of position-dependent speed. Orientation only.
+  - rank: 5
+    arxiv_id: '2611.31453'
+    url: "https://arxiv.org/abs/2611.31453"
+    title: Dynamical phase transition in Brownian motion via sharp large deviations
+    authors:
+    - Benjamin Budway
+    - Makiko Sasada
+    - Mykhaylo Shkolnikov
+    score: 4
+    abstract:
+    - label: Gist
+      html: "Condition drifted Brownian motion on spending atypically much time in [−1,1]. What does the conditioned path look like?"
+    - label: Result
+      html: "A phase transition: far-tail conditioning gives the Donsker–Varadhan-optimal Langevin diffusion throughout, while near-tail conditioning gives it only on part of the interval. The proof uses a new sharp large-deviation estimate for occupation measures."
+    - label: For you
+      html: Large deviations of occupation measures are the Donsker–Varadhan side of Dirichlet forms. Background only.
+  - rank: 6
+    arxiv_id: '2611.32422'
+    url: "https://arxiv.org/abs/2611.32422"
+    title: Invariant measures for stochastic heat equations with dissipative drift in the whole space
+    authors:
+    - Estepan Ashkarian
+    - Samy Tindel
+    score: 4
+    abstract:
+    - label: Gist
+      html: Ergodic theory for nonlinear SHE on all of R<sup>d</sup> (not a box) has been largely open.
+    - label: Result
+      html: Solutions in weighted continuous spaces and existence of an invariant measure under a dissipative reaction (e.g. u − u<sup>3</sup>).
+    - label: For you
+      html: Weighted function spaces to tame growth at infinity is the same instinct as your weighted L<sup>2</sup>, in infinite dimensions. Orientation only.
+- category: math.AP
+  papers:
+  - rank: 1
+    arxiv_id: '2611.32784'
+    url: "https://arxiv.org/abs/2611.32784"
+    title: Convergence of Implicit Particle Methods for Wasserstein Gradient Flows
+    authors:
+    - Yunhong Deng
+    - Wilfrid Gangbo
+    - Li Wang
+    score: 4
+    abstract:
+    - label: Gist
+      html: "JKO-scheme particle methods need the density to evaluate internal energy, which empirical measures don't have."
+    - label: Result
+      html: Convergence as the number of particles grows at fixed time step, for spacing-based (1D), blob (kernel) and transport-map density reconstructions, the last two in any dimension on non-compact domains.
+    - label: For you
+      html: Numerical Wasserstein gradient flows. Relevant only if you move towards entropic or Wasserstein analysis of sampler dynamics.
+closing:
+  near_misses: "Junné, Wasserstein empirical-measure bounds under MCP(K,n), K ≤ 0 (2611.33034); Volkov, an easy transience proof for the Rademacher walk with power weights (2611.31508); Ha et al., exponential relaxation of Winfree oscillators on manifolds (2611.32179); Jüngel–Nguyen, long-time asymptotics for memristor drift-diffusion (2611.32411). Revised: Bai et al., a heat-ball framework for Fokker–Planck with exact sampling (2606.27954)."
+  pivot_ideas: Quastel–Rodriguez, an Airy path-integral representation for KP (2611.31500), where integrable probability meets dispersive PDE; He–Cheng on the Spielman–Teng conjecture for random sign matrices (2611.32090).

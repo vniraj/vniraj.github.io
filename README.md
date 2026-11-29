@@ -47,3 +47,9 @@ They use [reveal.js](https://revealjs.com/) with KaTeX, via `layouts/slides/sing
 - Present: open the page, press **F** for full screen, **S** for the speaker view, **Esc** for the overview.
   Add `?print-pdf` to the URL and print to PDF for a handout.
 - Works offline: reveal.js 5.1.0 and KaTeX 0.16.11 are bundled in `static/vendor/` (run `hugo server` and open the deck at localhost).
+
+## Unlisted page
+
+`content/unlisted.md` is reachable only by its address (the `url` in its front matter): it is not in the menu,
+lists, RSS or sitemap, and tells search engines not to index it. It is **not private**: the file, and so the address
+and content, are visible in the public GitHub repo. Change `url` to retire an address that has spread too far.

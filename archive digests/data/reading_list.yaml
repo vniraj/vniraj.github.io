@@ -1,0 +1,109 @@
+updated: '2026-11-28'
+to_read:
+- arxiv_id: '2611.34017'
+  url: "https://arxiv.org/abs/2611.34017"
+  title: Weak monotonicity, critical exponents, and Gagliardo-Nirenberg inequalities on weighted graphs
+  authors:
+  - Patricia Alonso Ruiz
+  - Fabrice Baudoin
+  - Li Chen
+  score: 5
+  priority: normal
+  added: '2026-11-28'
+  source:
+    label: digest 2026-11-26
+    digest: '2026-11-26'
+  why: "weak Bakry–Émery estimates under sub-Gaussian heat kernel bounds and the resulting Gagliardo–Nirenberg/Sobolev/Nash/isoperimetric inequalities; a template for \"weakened curvature ⇒ functional inequalities\", the discrete analogue of the weighted curvature condition (A2) in T-BPS."
+- arxiv_id: '2611.32322'
+  url: "https://arxiv.org/abs/2611.32322"
+  title: "Breaking Resonance: Square-root acceleration for Metropolis-adjusted randomized Hamiltonian Monte Carlo"
+  authors:
+  - Nawaf Bou-Rabee
+  score: 7
+  priority: normal
+  added: '2026-11-25'
+  source:
+    label: digest 2026-11-25
+    digest: '2026-11-25'
+  why: random integration times remove HMC resonances and give a √κ speed-up beyond Gaussians, the algorithmic face of the lift √-acceleration; look at the Fourier non-resonance condition as a design rule for random refresh-time laws in T-BPS, and the entropy-to-conductance step as a route from continuous-time rates to a Metropolised implementation.
+- arxiv_id: '2611.30691'
+  url: "https://arxiv.org/abs/2611.30691"
+  title: Quantitative Convergence of Hit-and-Run Beyond Log-Concavity via Variational Hypocoercivity
+  authors:
+  - Francis Lörler
+  - Stefan Oberdörster
+  score: 9
+  priority: normal
+  added: '2026-11-24'
+  source:
+    label: digest catch-up 2026-11-24
+    digest: 2026-11-24-catchup
+  why: second-order lift + flow Poincaré applied to Hit-and-Run beyond log-concavity; compare constants with the DMS route used for T-BPS, see whether a weighted Poincaré slots in (tempered Hit-and-Run), and how they pass from the continuous-time proxy to the discrete chain.
+- arxiv_id: '2611.26851'
+  url: "https://arxiv.org/abs/2611.26851"
+  title: Hypocoercivity estimates via maximum principle in short and long time scales
+  authors:
+  - Alessio Porretta
+  - Davide Francesco Redaelli
+  score: 7
+  priority: normal
+  added: '2026-11-24'
+  source:
+    label: digest catch-up 2026-11-24
+    digest: 2026-11-24-catchup
+  why: hypocoercive decay via maximum principle, coupling and a Lyapunov supersolution (nonlocal diffusion allowed); a possible route to exponential rates for tempered kinetic dynamics without a weighted Poincaré inequality, and check whether pure-jump velocity refresh fits.
+- arxiv_id: '2611.25961'
+  url: "https://arxiv.org/abs/2611.25961"
+  title: Optimal long-time derivative estimates for underdamped Langevin dynamics
+  authors:
+  - Lukang Sun
+  score: 7
+  priority: normal
+  added: '2026-11-20'
+  source:
+    label: digest 2026-11-20
+    digest: '2026-11-20'
+  why: sharp derivative decay for kinetic Langevin with no spectral gap (even infinite Gibbs measure) under a weighted relative Hessian bound; check whether its velocity-reversal resolvent estimate near the imaginary axis transfers to T-BPS-type generators.
+- arxiv_id: '2611.07999'
+  url: "https://arxiv.org/abs/2611.07999"
+  title: Hypocoercivity for a thermostatted Boltzmann equation
+  authors:
+  - Josephine Evans
+  - Alexander Pilakoutas
+  score: 7
+  priority: normal
+  added: '2026-11-16'
+  source:
+    label: digest 2026-11-06
+    digest: '2026-11-06'
+  why: hypocoercivity with a heat bath of spatially varying temperature T(x), i.e. relaxation to a position-dependent Gaussian velocity law, the kinetic analogue of the T-BPS refresh κ_x; see whether the argument could survive σ → ∞ on R^d.
+- arxiv_id: '2611.17625'
+  url: "https://arxiv.org/abs/2611.17625"
+  title: Finite speed Ornstein-Uhlenbeck-Kac processes and their applications in generative modeling
+  authors:
+  - Richard Duong
+  - Janis Auffenberg
+  - Gabriele Steidl
+  score: 6
+  priority: normal
+  added: '2026-11-16'
+  source:
+    label: digest 2026-11-16
+    digest: '2026-11-16'
+  why: PDMP (finite-speed Kac) driving a generative flow model; possible pivot towards tempered-PDMP generative models for heavy-tailed data.
+- arxiv_id: '2611.18548'
+  url: "https://arxiv.org/abs/2611.18548"
+  title: Limitations of nonreversible lifts for subgeometric diffusions
+  authors:
+  - Mengxi Gao
+  - Gareth O. Roberts
+  - Andi Q. Wang
+  score: 10
+  priority: high
+  added: '2026-11-16'
+  source:
+    label: digest 2026-11-16
+    digest: '2026-11-16'
+  why: weak-Poincaré bound on how far lifting can speed up heavy-tailed (subgeometric) diffusions; the untempered counterpart to T-BPS and the likely comparison referees will ask for.
+reading: []
+read: []

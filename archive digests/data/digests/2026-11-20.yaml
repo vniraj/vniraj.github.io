@@ -1,0 +1,109 @@
+date: '2026-11-20'
+kind: daily
+title: Friday 20 November 2026
+subtitle: math.AP · math.PR · submissions 18–19 Nov
+pdf: arxiv_digest_2026-11-20.pdf
+quote:
+  text: My methods are really methods of working and thinking; this is why they have crept in everywhere anonymously.
+  author: Emmy Noether
+  years: 1882–1935
+  source: Letter to H. Hasse, 1931
+preamble: "A kinetic Friday. The pick is <b>Lukang Sun</b>: long-time derivative estimates for underdamped Langevin where the Gibbs measure <i>need not even be finite</i>, so the tails got so heavy they stopped being normalisable. From your author list, <b>Monmarché</b> revised his paper with Huang, Kopfer and Ren on uniform hypercontractivity and log-Sobolev inequalities for non-equilibrium kinetic systems (2507.02518), and Cañizo–Mischler et al. revised a Wild-sum approach to diffusive limits of linear kinetic equations (2605.24685). The email has no abstracts for either. Meanwhile Yue Luo is back with <i>infinitely</i> many plasma echoes, up from last week's merely large ones."
+sections:
+- category: math.PR
+  papers:
+  - rank: 1
+    arxiv_id: '2611.25961'
+    url: "https://arxiv.org/abs/2611.25961"
+    title: Optimal long-time derivative estimates for underdamped Langevin dynamics
+    authors:
+    - Lukang Sun
+    score: 7
+    abstract:
+    - label: Gist
+      html: How fast do derivatives (in time, and in position and velocity) of the kinetic Langevin semigroup decay, when there is no spectral gap at all, even when the Gibbs measure is infinite? This gives the smoothing and regularisation profile of underdamped Langevin without confinement.
+    - label: Result
+      html: Under a weighted relative bound on the Hessian of the potential, ‖<i>A</i><sup>m</sup>P<sub>t</sub>h‖<sup>2</sup> ≲ t<sup>−2m</sup> and ‖∇<sub>x,v</sub><i>A</i><sup>m</sup>P<sub>t</sub>h‖<sup>2</sup> ≲ t<sup>−(2m+1)</sup> for large t, sharp by the free dynamics. The key is a resolvent estimate near the imaginary axis from the velocity-reversal adjoint relation and the Gaussian Poincaré inequality in v.
+    - label: For you
+      html: "This is the weak-confinement end of your spectrum: where T-BPS needs a weighted Poincaré inequality, this works with none and gets polynomial derivative decay instead. Two things to borrow. First, the <i>weighted relative Hessian bound</i> looks like your σ<sup>2</sup>|∇<sup>2</sup>U| condition in (A1)–(A2); check how the weight enters. Second, the resolvent-near-imaginary-axis estimate using only velocity reversal and the Gaussian velocity Poincaré inequality. T-BPS has the same velocity-flip structure with a σ(x)-scaled Gaussian, so the argument might transfer and give derivative or regularity bounds for T-BPS-type generators."
+  - rank: 2
+    arxiv_id: '2611.25564'
+    url: "https://arxiv.org/abs/2611.25564"
+    title: Markov processes with jump kernels blowing up at the boundary of C<sup>1,η</sup> open sets
+    authors:
+    - Soobin Cho
+    - Panki Kim
+    - Renming Song
+    - Zoran Vondraček
+    score: 4
+    abstract:
+    - label: Gist
+      html: Boundary behaviour of harmonic functions for pure-jump symmetric processes whose jump intensity explodes near the domain boundary, with critical killing.
+    - label: Result
+      html: The exact boundary decay exponent, determined by the killing coefficient, and a boundary Harnack principle on C<sup>1,η</sup> domains.
+    - label: For you
+      html: Position-dependent jump kernels that blow up are a cousin of position-dependent refresh scaling. This is potential theory rather than mixing, so orientation only.
+  - rank: 3
+    arxiv_id: '2611.26022'
+    url: "https://arxiv.org/abs/2611.26022"
+    title: Conditional propagation of chaos for systems of particles with polynomial interactions
+    authors:
+    - Vlad Bally
+    - Eva Löcherbach
+    score: 4
+    abstract:
+    - label: Gist
+      html: "Discrete-time particles with polynomial interactions and a shared random perturbation: what is the large-N limit?"
+    - label: Result
+      html: "A conditional McKean–Vlasov limit driven by an emergent Brownian motion, with explicit W<sub>2</sub> bounds, combining the Mossel–O'Donnell–Oleszkiewicz invariance principle with Wiener-chaos CLTs."
+    - label: For you
+      html: Not your area. It appears for the unusual toolbox (invariance principles plus fourth-moment theorems).
+  - rank: 4
+    arxiv_id: '2611.25784'
+    url: "https://arxiv.org/abs/2611.25784"
+    title: Quantitative approximations for finite-state mean-field configuration models
+    authors:
+    - Arnab Ganguly
+    - Yangrui Xiang
+    score: 4
+    abstract:
+    - label: Gist
+      html: When is a finite-state mean-field particle system well approximated by an ODE or a nonlinear diffusion, and for how long?
+    - label: Result
+      html: Quantitative W<sub>1</sub> CLTs and dimension-free concentration in the ODE regime, and a nonlinear diffusion approximation in the critical regime, applied to voter, Moran and Curie–Weiss Glauber dynamics.
+    - label: For you
+      html: Orientation only.
+- category: math.AP
+  papers:
+  - rank: 1
+    arxiv_id: '2611.25687'
+    url: "https://arxiv.org/abs/2611.25687"
+    title: "Propagation of chaos with singular potentials: A weighted duality approach"
+    authors:
+    - Phan Thành Nam
+    - Toan T. Nguyen
+    score: 4
+    abstract:
+    - label: Gist
+      html: Deriving the Vlasov equation from N particles with singular forces up to |x|<sup>−α−1</sup>, including sub-Coulomb in 3D and Coulomb in 2D.
+    - label: Result
+      html: Propagation of chaos via weighted uniform cumulant bounds, extending the Bresch–Duerinckx–Jabin duality method with a new Morawetz-type estimate.
+    - label: For you
+      html: Weighted duality estimates in kinetic phase space are a technique-level relative of your weighted functional analysis, with a different goal.
+  - rank: 2
+    arxiv_id: '2611.25540'
+    url: "https://arxiv.org/abs/2611.25540"
+    title: Infinitely Many Plasma Echo Cascades and Sobolev Norm Divergence at the Gevrey-3 Threshold
+    authors:
+    - Yue Luo
+    score: 4
+    abstract:
+    - label: Gist
+      html: Near a stable plasma equilibrium, can small Gevrey perturbations still blow up high Sobolev norms forever?
+    - label: Result
+      html: "Yes: a global solution with infinitely many separated echo cascades whose H<sup>1000</sup> norm diverges, even though density and field decay (Landau damping), at the critical radius λ<sub>0</sub> ≃ ε<sup>1/3</sup>."
+    - label: For you
+      html: "The collisionless sequel to last Friday's paper by the same author. It's a reminder that \"decays in a weak norm\" and \"stays bounded in a strong one\" can come apart in kinetic dynamics. Orientation only."
+closing:
+  near_misses: "Ji–Sheng, Hardy–Sobolev–Maz'ya inequalities on the lattice with sharp constants (2611.25706); Chakraborty et al., affine-invariant Langevin dynamics for rare-event sampling (2601.00107, revised); Li–Xiong–Yang, pathwise uniqueness for SHE with 3/4-Hölder diffusion (2611.26544); Liang, Taylor expansions for first-passage times to moving boundaries (2611.25833)."
+  pivot_ideas: Goldman–Koch–Trevisan, large-scale regularity for optimal p-transport and random matching (2611.25660), at the boundary of random geometry and OT; Dumaz–Labbé, the 1D stochastic Dirac operator (2611.25233), on random operators and localisation.

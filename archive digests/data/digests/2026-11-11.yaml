@@ -1,0 +1,121 @@
+date: '2026-11-11'
+kind: daily
+title: Wednesday 11 November 2026
+subtitle: math.AP · math.PR · submissions 9–10 Nov
+pdf: arxiv_digest_2026-11-11.pdf
+quote:
+  text: We must know. We will know.
+  author: David Hilbert
+  years: 1862–1943
+  source: Königsberg address, 1930
+preamble: "A <b>modest day</b>: the heavy tails stayed home, and the PDMPs apparently took a refresh event. One paper did come close to your toolkit. Franco–Schröders et al. prove an ε-uniform <b>spectral gap for a non-reversible master equation</b> that mixes discrete jumps with transport and small diffusion. It's a PDMP in a lab coat, and its gap doesn't flinch as ε → 0, which is the sort of thing hypocoercivity brags about. The rest of the list is functional-inequality and gradient-flow adjacent: Rényi entropy concavity under curvature–dimension, trajectorial energy dissipation, and JKO without semiconvexity. None of your followed authors posted today; presumably they're all busy refereeing each other."
+sections:
+- category: math.AP
+  papers:
+  - rank: 1
+    arxiv_id: '2611.14192'
+    url: "https://arxiv.org/abs/2611.14192"
+    title: A stochastic chemical system in contact with reservoirs
+    authors:
+    - Eugenia Franco
+    - Jann Hendrik Schröders
+    - Juan J. L. Velázquez
+    score: 6
+    abstract:
+    - label: Gist
+      html: Reaction networks where some species are abundant and others scarce. The scarce species jump between discrete states, while the abundant ones are approximated by a continuous concentration that drifts and diffuses weakly (order ε). The question is how fast this hybrid system equilibrates, and what happens as ε → 0.
+    - label: Result
+      html: The master equation (discrete jump part plus transport plus ε-diffusion) is non-reversible and has a spectral gap independent of ε. The authors also give detailed ε → 0 asymptotics of solutions.
+    - label: For you
+      html: "The generator has the same architecture as a PDMP: jumps between discrete modes coupled to deterministic transport, which is how Zig-Zag looks with velocity as the mode. The ε → 0 limit removes the diffusion, leaving a pure PDMP. An ε-uniform gap is the robustness statement your DMS-type functional is designed to give, so it's worth checking how they get uniformity: a modified functional, or a direct spectral argument? If it's a hypocoercive functional, the structure may transfer to regime-switching or tempered samplers."
+  - rank: 2
+    arxiv_id: '2611.13908'
+    url: "https://arxiv.org/abs/2611.13908"
+    title: Connectivity and the equilibration of Boltzmann-type equations on dense graphs
+    authors:
+    - Andrea Tosin
+    score: 4
+    abstract:
+    - label: Gist
+      html: Kinetic models of opinion or wealth exchange where who-meets-whom is encoded by a graphon. When does network structure not matter for the long-run state?
+    - label: Result
+      html: Under conditions linking interaction strength to graphon connectivity, there is exponential convergence to the unstructured Boltzmann dynamics and its equilibria. A quasi-invariant limit gives a graphon-parametrised Fokker–Planck equation with explicit equilibria.
+    - label: For you
+      html: Equilibria of such Fokker–Planck limits are often heavy-tailed (e.g. Pareto-type wealth laws), which makes this a source of natural heavy-tailed targets. Otherwise a contraction-type argument with no hypocoercive structure, so little transfer.
+  - rank: 3
+    arxiv_id: '2611.14273'
+    url: "https://arxiv.org/abs/2611.14273"
+    title: Geodesically Semiconvex Approximations in the Wasserstein Space and Applications to Flow Interchange
+    authors:
+    - Kexin Lin
+    score: 4
+    abstract:
+    - label: Gist
+      html: JKO-scheme estimates usually need geodesic semiconvexity of the energy, which fails for many internal energies.
+    - label: Result
+      html: Approximation by semiconvex functionals (a difference of convex functionals plus Moreau–Yosida), with quantitative convergence of first-variation gradients in weighted L<sup>2</sup>. Applications are an L<sup>m+1</sup> bound for JKO on fast diffusion and internal-energy dissipation for Fokker–Planck.
+    - label: For you
+      html: Relevant only if you move to Wasserstein or entropic analysis of tempered dynamics, where semiconvexity fails for heavy-tailed potentials. Orientation only.
+- category: math.PR
+  papers:
+  - rank: 1
+    arxiv_id: '2611.13040'
+    url: "https://arxiv.org/abs/2611.13040"
+    title: On the Concavity of Rényi Entropy and Rényi Entropy Power along Heat Flows on Manifolds
+    authors:
+    - Hao Wu
+    - Lei Yu
+    score: 5
+    abstract:
+    - label: Gist
+      html: "Information-theoretic monotonicity: is Rényi entropy (and its power) concave in time along heat flow?"
+    - label: Result
+      html: "Yes, for orders α ∈ [1, 2] on R<sup>d</sup>. More generally it holds along heat flow for the Witten Laplacian on manifolds under a curvature–dimension condition, via new functional inequalities extended from the Tsallis-entropy setting. Also complete monotonicity of order-2 Tsallis entropy, with its spectral decomposition."
+    - label: For you
+      html: "Order 2 is χ<sup>2</sup>/Rényi-2, the metric of your mixing corollary and of Lu–Luo's recent paper. The Witten-Laplacian, CD-condition machinery is Γ<sub>2</sub>/Bochner calculus, so it is technically close to your weighted Bochner work. The open question is whether a weighted CD-type condition with σ gives Rényi-2 concavity along tempered Langevin."
+  - rank: 2
+    arxiv_id: '2611.14054'
+    url: "https://arxiv.org/abs/2611.14054"
+    title: Energy Dissipation Along Trajectories and Wasserstein Gradient Flow of Aggregation-Diffusion Equations
+    authors:
+    - Honglei Chen
+    - Xuewei Wang
+    score: 4
+    abstract:
+    - label: Gist
+      html: Identifying nonlinear Fokker–Planck equations on bounded domains as Wasserstein gradient flows, using stochastic analysis rather than PDE estimates.
+    - label: Result
+      html: A semimartingale decomposition of the energy along reflected McKean–Vlasov SDE paths gives a trajectorial energy-dissipation identity, and hence the gradient-flow structure.
+    - label: For you
+      html: The trajectorial (Itô-along-paths) approach to dissipation could in principle be applied to PDMP paths. Little direct use for L<sup>2</sup> hypocoercivity.
+  - rank: 3
+    arxiv_id: '2611.14199'
+    url: "https://arxiv.org/abs/2611.14199"
+    title: Integration by parts and DLR equations for SPDEs on the whole line
+    authors:
+    - Davide A. Bignamini
+    - Francesco C. De Vecchi
+    - et al.
+    score: 4
+    abstract:
+    - label: Gist
+      html: Stochastic reaction–diffusion on the whole line, where invariant measures have no density with respect to a Gaussian. How should one characterise them?
+    - label: Result
+      html: In weighted spaces, invariant and infinitesimally invariant measures coincide, as do reversible measures and solutions of an integration-by-parts formula. These are exactly the DLR Gibbs measures, with a uniform Fernique-type theorem.
+    - label: For you
+      html: "The identification \"infinitesimally invariant = invariant\" is the same core and closure question you settled for T-BPS on L<sup>2</sup>(μ<sub>σ</sub>), here in infinite dimensions. Useful as a model argument, not as a tool."
+  - rank: 4
+    arxiv_id: '2611.14396'
+    url: "https://arxiv.org/abs/2611.14396"
+    title: Long-time behaviour of solutions for equations with randomness
+    authors:
+    - Sergei Kuksin
+    score: 4
+    abstract:
+    - label: Gist
+      html: A re-edited account of recent joint results on mixing for discrete- and continuous-time equations driven by bounded stationary random forces, packaged for applications.
+    - label: For you
+      html: Coupling and controllability methods for mixing with no gradient structure, a different toolbox from yours. Useful background if you meet degenerate forcing.
+closing:
+  near_misses: Zhilova, sharp explicit Berry–Esseen bounds over convex sets with a fourth-moment threshold (2611.13106), relevant to dimension dependence of normal approximation; Lee, a weak maximum principle for 2D elliptic equations with L<sup>2</sup> drifts (2611.13362); Sasaya, strongly local parts of nonlinear Dirichlet forms (2611.14400); Choi–Song, global weak solutions to nonlinear kinetic Fokker–Planck equations in bounded domains (2510.06656, revised).
+  pivot_ideas: Wu–Zhang, mean curvature flow with thermal fluctuations (2611.13703), on fluctuating geometric flows; Gubinelli–Paulovics, composite observables of sine-Gordon via stochastic analysis (2611.14296), on stochastic quantisation.

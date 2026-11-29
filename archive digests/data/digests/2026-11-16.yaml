@@ -1,0 +1,99 @@
+date: '2026-11-16'
+kind: daily
+title: Monday 16 November 2026
+subtitle: math.AP · math.PR · submissions 12–13 Nov
+pdf: arxiv_digest_2026-11-16.pdf
+quote:
+  text: It is impossible to be a mathematician without being a poet in soul.
+  author: Sofia Kovalevskaya
+  years: 1850–1891
+  source: Memoir of a Childhood
+preamble: "Clear your coffee break. <b>Gao–Roberts–Wang</b> (two of your followed authors, both down the corridor) have posted <i>Limitations of nonreversible lifts for subgeometric diffusions</i>: weak Poincaré bounds on how much lifting can speed up a heavy-tailed diffusion. That is the untempered side of your story, and it may well be the paper referees ask you to compare with. Elsewhere, a finite-speed PDMP has wandered into generative modelling, and the rest of the batch is a quiet Friday. Also revised: Hao–Wu–Zhang on kinetic Fokker–Planck equations with nonlinear diffusion (2607.00458)."
+sections:
+- category: math.PR
+  papers:
+  - rank: 1
+    arxiv_id: '2611.18548'
+    url: "https://arxiv.org/abs/2611.18548"
+    title: Limitations of nonreversible lifts for subgeometric diffusions
+    authors:
+    - Mengxi Gao
+    - Gareth O. Roberts
+    - Andi Q. Wang
+    score: 10
+    abstract:
+    - label: Gist
+      html: Lifting (adding momentum or velocity, as in kinetic Langevin, BPS and Zig-Zag) can accelerate a reversible diffusion by at most a square root when there is a spectral gap (Eberle–Lörler). What happens for heavy-tailed targets, where convergence is only subgeometric?
+    - label: Result
+      html: Using a family of weak Poincaré-type inequalities, they bound the maximal acceleration lifting can achieve in the subgeometric regime, with examples showing the bound has the same square-root order as in the spectral-gap case.
+    - label: For you
+      html: "This is directly in your lane and complements T-BPS from the other side. Your paper beats subgeometric behaviour by <i>changing the base diffusion</i> (tempered Langevin has a genuine weighted gap), and then lifts it. Theirs says lifting alone cannot rescue an untempered heavy-tailed base: at best a square-root improvement of a subgeometric rate. Together these give a clean story for your introduction or talk: tempering fixes the base, lifting adds the √ speed-up. Check whether their lower-bound construction applies to the lifts you use (Eberle–Lörler second-order lifts), and whether your rate's dependence on m is consistent with their square-root ceiling relative to tempered Langevin, i.e. ν ~ √m up to the K<sub>0</sub> terms. Read it this week."
+  - rank: 2
+    arxiv_id: '2611.17625'
+    url: "https://arxiv.org/abs/2611.17625"
+    title: Finite speed Ornstein-Uhlenbeck-Kac processes and their applications in generative modeling
+    authors:
+    - Richard Duong
+    - Janis Auffenberg
+    - Gabriele Steidl
+    score: 6
+    abstract:
+    - label: Gist
+      html: Replace the Brownian driver in diffusion-based generative models by a finite-speed Kac (telegraph) process, so velocities stay bounded.
+    - label: Result
+      html: The OU-Kac process reduces to a rescaled time-inhomogeneous Kac process whose law solves the Euler–Poisson–Darboux wave equation, explicit via Legendre polynomials when switching and OU rates are commensurate. A PDMP description gives conditional velocity fields used in a flow model, which removes time truncation and gives sharper samples on singular data, with competitive CIFAR-10 results.
+    - label: For you
+      html: "This is a PDMP in the generative-modelling world, and evidence that the velocity-jump machinery is spreading. Finite speed is exactly the obstruction behind polynomial TV lower bounds for BPS on heavy tails (Roberts–Rosenthal). Here it's a feature, not a bug. A possible pivot: generative models driven by tempered PDMPs, where position-dependent speed handles heavy-tailed data."
+  - rank: 3
+    arxiv_id: '2611.17911'
+    url: "https://arxiv.org/abs/2611.17911"
+    title: The speed of convergence for propagation of chaos in the mean-field Ising model
+    authors:
+    - Jonas Jalowy
+    - Matthias Löwe
+    - Sara Terveer
+    score: 4
+    abstract:
+    - label: Gist
+      html: How close is a k-spin marginal of the Curie–Weiss model to i.i.d. spins?
+    - label: Result
+      html: Sharp relative-entropy asymptotics of order k<sup>2</sup>/N<sup>2</sup> below criticality and k<sup>2</sup>/N at criticality, with interpolating regimes; pair correlations drive both χ<sup>2</sup> and KL.
+    - label: For you
+      html: "It pairs with last week's Arnese–Lacker paper on near-independent marginals. Orientation only."
+  - rank: 4
+    arxiv_id: '2611.17861'
+    url: "https://arxiv.org/abs/2611.17861"
+    title: "Ergodicity without monotonicity: patch-positive spin systems"
+    authors:
+    - Maciej Głuchowski
+    - Georg Menz
+    score: 4
+    abstract:
+    - label: Gist
+      html: How do you prove a non-monotone interacting particle system with unknown invariant measure is ergodic?
+    - label: Result
+      html: "For \"patch-positive\" systems with spontaneous vacancy creation, convergence to a unique equilibrium from broad classes of initial states, by comparing dual processes with and without the extra deaths. Examples include the noisy East model at every density."
+    - label: For you
+      html: A qualitative argument for discrete systems, so no rates and no transfer.
+- category: math.AP
+  papers:
+  - rank: 1
+    arxiv_id: '2611.18292'
+    url: "https://arxiv.org/abs/2611.18292"
+    title: On the dynamics of N classical particles interacting with a complex environment
+    authors:
+    - Thierry Goudon
+    - Bruno Marcos
+    - Thomas Oudeville
+    - Simona Rota Nodari
+    score: 4
+    abstract:
+    - label: Gist
+      html: Particles damped through energy exchange with an environment (a wave field). With many particles in a common well, how does the damping work?
+    - label: Result
+      html: Clusters at rest are spectrally stable, and the mean position and velocity decay exponentially at the linear level, but nonlinear dissipation involves much slower rates.
+    - label: For you
+      html: A mechanical example of a hypocoercive-looking structure (damping acts only through the velocity), with slow modes that hide from a naive spectral gap. Orientation only.
+closing:
+  near_misses: Pollett, domains of attraction of quasi-stationary distributions (2611.17791); Lenczewska–Małecki–Sołtysiak, squared Bessel particle systems with weak repulsion and collision tails (2611.18356); Monthus, renormalised run-and-tumble trajectories with space-dependent velocities and switching rates (2611.18270), where the ratio γ(x)/v(x) is the invariant, a toy cousin of tempering in 1D; Aggarwal et al., stochastic nonlocal conservation laws with Lévy noise (2611.18051).
+  pivot_ideas: Duong–Auffenberg–Steidl above for PDMP-driven generative models; Agliari et al., Guerra interpolation meets optimal transport (2611.18373), where spin glasses meet Brenier maps.
