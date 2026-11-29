@@ -8,9 +8,9 @@
   <link rel="icon" href="{{ . | absURL }}">
   {{- end }}
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="{{ "vendor/reveal.js-5.1.0/" | relURL }}dist/reveal.css">
+  <link rel="stylesheet" href="{{ "vendor/reveal.js-5.1.0/" | relURL }}dist/theme/white.css">
+  <link rel="stylesheet" href="{{ "vendor/katex-0.16.11/" | relURL }}katex.min.css">
 
   <style>
     :root {
@@ -72,10 +72,10 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script src="{{ "vendor/katex-0.16.11/" | relURL }}katex.min.js"></script>
+  <script src="{{ "vendor/katex-0.16.11/" | relURL }}contrib/auto-render.min.js"></script>
+  <script src="{{ "vendor/reveal.js-5.1.0/" | relURL }}dist/reveal.js"></script>
+  <script src="{{ "vendor/reveal.js-5.1.0/" | relURL }}plugin/notes/notes.js"></script>
   <script>
     // Macros from the Beamer preamble, so slide maths can be copied from LaTeX as-is.
     const macros = {

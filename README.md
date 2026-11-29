@@ -46,4 +46,4 @@ They use [reveal.js](https://revealjs.com/) with KaTeX, via `layouts/slides/sing
 - Overlays: `class="fragment"` ≈ `\pause`; `fragment fade-in-then-out` inside a `<div class="r-stack">` ≈ `\only<n>`.
 - Present: open the page, press **F** for full screen, **S** for the speaker view, **Esc** for the overview.
   Add `?print-pdf` to the URL and print to PDF for a handout.
-- Needs internet (reveal.js and KaTeX load from a CDN).
+- Works offline: reveal.js 5.1.0 and KaTeX 0.16.11 are bundled in `static/vendor/` (run `hugo server` and open the deck at localhost).
