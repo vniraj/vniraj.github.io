@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  {{- with site.Params.favicon }}
+  <link rel="icon" href="{{ . | absURL }}">
+  {{- end }}
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
+  <style>
+    :root {
+      --accent: #552D62;            /* aubergine, matches the pendulum figure */
+      --r-main-font-size: 27px;
+      --r-heading-color: var(--accent);
+      --r-link-color: var(--accent);
+      --r-link-color-hover: #8a4fa0;
+    }
+    .reveal .slides { text-align: left; }
+    .reveal .slides section { height: 100%; box-sizing: border-box; padding-top: 0.2em; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none; letter-spacing: 0; }
+    .reveal h2 { font-size: 1.45em; margin: 0 0 0.55em; padding-bottom: 0.15em; border-bottom: 2px solid var(--accent); }
+    .reveal .section-label { font-size: 0.55em; color: #888; margin: 0 0 0.2em; }
+    .reveal p, .reveal li { line-height: 1.35; }
+    .reveal ul, .reveal ol { display: block; margin-left: 1.1em; }
+    .reveal li { margin-bottom: 0.35em; }
+    .reveal .katex-display { margin: 0.45em 0; }
+    .reveal .small { font-size: 0.85em; }
+    /* Busy slides (Beamer small): add class="dense" to the <section> */
+    .reveal .slides section.dense { font-size: 0.86em; }
+
+    /* LaTeX colour commands used in text */
+    .reveal .blue   { color: blue; }
+    .reveal .red    { color: red; }
+    .reveal .purple { color: purple; }
+
+    /* \fbox{\parbox{...}} theorem boxes */
+    .reveal .box { border: 1.5px solid #333; padding: 0.35em 0.6em; margin: 0.5em 0; }
+
+    /* Columns */
+    .reveal .cols { display: flex; gap: 1.5em; align-items: flex-start; }
+    .reveal .cols > * { flex: 1 1 0; min-width: 0; }
+
+    /* Overlays that replace each other in the same spot (beamer \only / onlyenv) */
+    .reveal .r-stack { place-items: start; }
+
+    .reveal table { font-size: 0.85em; margin: 0.6em auto; border-collapse: collapse; }
+    .reveal table th, .reveal table td { padding: 0.25em 0.8em; border: none; border-right: 1px solid #333; }
+    .reveal table th:last-child, .reveal table td:last-child { border-right: none; }
+    .reveal table thead th { border-bottom: 1.5px solid #333; }
+
+    .reveal .cite a { color: #2a7a2a; }
+    .reveal .refs { font-size: 0.55em; list-style: none; margin-left: 0; }
+    .reveal .refs li { margin-bottom: 0.5em; padding-left: 5.5em; text-indent: -5.5em; }
+    .reveal .refs .label { display: inline-block; width: 5.5em; text-indent: 0; }
+
+    /* Title slide */
+    .reveal .title-slide { display: flex !important; flex-direction: column; justify-content: center; text-align: center; }
+    .reveal .title-slide h1 { font-size: 1.9em; color: var(--accent); margin-bottom: 1em; }
+    .reveal .title-slide p { margin: 0.15em 0; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      {{- /* Body is raw HTML; RawContent skips Markdown so LaTeX and blank lines are untouched. */}}
+      {{ .RawContent | safeHTML }}
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    // Macros from the Beamer preamble, so slide maths can be copied from LaTeX as-is.
+    const macros = {
+      "\\R": "\\mathbb{R}", "\\E": "\\mathbb{E}", "\\P": "\\mathbb{P}",
+      "\\ud": "\\mathrm{d}", "\\rb": "\\mathrm{b}", "\\rr": "\\mathrm{r}",
+      "\\eps": "\\varepsilon", "\\epsilon": "\\varepsilon", "\\tilde": "\\widetilde{#1}",
+      "\\cA": "\\mathcal{A}", "\\cE": "\\mathcal{E}", "\\cL": "\\mathcal{L}", "\\cN": "\\mathcal{N}",
+      "\\cP": "\\mathcal{P}", "\\cS": "\\mathcal{S}", "\\cV": "\\mathcal{V}",
+      "\\Ltr": "\\mathcal{L}_{\\mathrm{tr}}", "\\Lv": "\\mathcal{L}_{\\mathrm{v}}",
+      "\\ip": "\\langle #1,#2\\rangle", "\\norm": "\\lVert #1\\rVert"
+    };
+    renderMathInElement(document.querySelector(".slides"), {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      macros, strict: false, throwOnError: false
+    });
+
+    Reveal.initialize({
+      width: 1280, height: 720, margin: 0.05,
+      center: false, hash: true, slideNumber: "c/t",
+      transition: "none", backgroundTransition: "none",
+      plugins: [RevealNotes]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Each entry: title, authors, venue, year, type (journal | conference | preprint | thesis)
+# Optional: note (e.g. "Oral"), and links (any label → URL).
+- title: "Hypocoercivity of Tempered Bouncy Particle Samplers for Heavy-Tailed Targets"
+  authors: "A. Mijatović, V. Niraj"
+  venue: "arXiv preprint arXiv:2608.29657"
+  year: 2026
+  type: preprint
+  links:
+    arXiv: "https://arxiv.org/abs/2608.29657"
+    pdf: "https://arxiv.org/pdf/2608.29657"
+    slides: "/presentations/tbps/"
+    "video, Part I": "https://www.youtube.com/watch?v=HhlTlsyhhzY"
+    "video, Part II": "https://www.youtube.com/watch?v=tX93nqGz1WU"

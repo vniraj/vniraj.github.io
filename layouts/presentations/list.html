@@ -1,0 +1,19 @@
+{{ define "main" }}
+<content>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <ul class="projects">
+    {{- range .Pages.ByWeight }}
+    <li>
+      <strong>{{ .Title }}</strong><br>
+      <span class="pub-links">
+        <a href="{{ .RelPermalink }}">[slides]</a>
+        {{- range .Params.videos }} <a href="{{ .url }}">[{{ .label }}]</a>{{ end }}
+      </span>
+    </li>
+    {{- else }}
+    <li>Nothing here yet.</li>
+    {{- end }}
+  </ul>
+</content>
+{{ end }}

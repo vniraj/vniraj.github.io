@@ -1,0 +1,793 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Warwick}
+
+\mode<presentation>
+\usepackage{amsmath,amssymb,bm,amscd,amsthm,floatflt,bbm,mathtools,threeparttable}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\usepackage{multicol,vwcol}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usetikzlibrary{topaths,calc,snakes}
+\usepackage{comment}
+
+
+
+\usepackage[dvipsnames]{xcolor}
+
+\usepackage{datetime}
+%\usepackage[style=ieee]{biblatex}
+%\renewcommand*{\bibfont}{\scriptsize}
+
+
+\usepackage{bibentry}
+\usepackage[backend=biber,style=alphabetic,maxbibnames=2]{biblatex}
+
+%\usepackage[backend=biber]{biblatex}
+%\usepackage{jabbrv}
+
+%\AtEveryBibitem{%
+ % \clearfield{journaltitle}%
+  %\clearfield{journal}%
+  %\clearfield{publisher}
+%}
+
+%\renewcommand*{\nameyeardelim}{\addcomma\addspace}
+\bibliography{references.bib}
+
+
+%%%%%%%%%%%%%%%%%%%%% begin preamble %%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\boxify}[1]{\\\noindent\fbox{\parbox{\textwidth}{#1}}}
+\newcommand\numberthis{\addtocounter{equation}{1}\tag{\theequation}}
+
+\newcommand{\2}[1]{\ind_{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Hessian}{Hess}
+
+\DeclareMathOperator{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+%\renewcommand{\S}{\mathbb S}
+\renewcommand{\tilde}{\widetilde}
+\newcommand{\supp}{\text{supp}}
+\renewcommand{\epsilon}{\varepsilon}
+\newcommand{\dist}{\text{dist}}
+\renewcommand{\forall}{\text{for all }}
+\newcommand{\Div}{\mathrm{div}}
+
+\newcommand{\tX}{\hat{\kappa}}
+\newcommand{\tZ}{\hat{\zeta}}
+\newcommand{\tY}{\hat{\xi}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\tra}{{\scalebox{0.6}{$\top$}}}
+\newcommand{\per}{{\mkern -1mu \scalebox{0.5}{$\perp$}}}
+
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\rb}{{\mathrm b}}
+\newcommand{\rr}{{\mathrm r}}
+\newcommand{\rc}{{\mathrm{c}}}
+\newcommand{\ud}{{\mathrm d}}
+\newcommand{\dd}{\text{d}}
+\newcommand{\ind}{\mathbbm{1}}
+
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\Half}{{\mathbb H}}
+\newcommand{\B}{\mathbf{B}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\N}{{\mathbb N}}
+\newcommand{\ZP}{{\mathbb Z}_+}
+\newcommand{\RP}{{\mathbb R}_+}
+\newcommand{\C}{{\mathbb C}}
+\newcommand{\M}{{\mathbb M}}
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\Sph}{\mathbb S}
+
+\newcommand{\la}{{\langle}}
+\newcommand{\ra}{{\rangle}}
+
+
+\newcommand{\0}{{\mathbf 0}}
+\newcommand{\as}{\ \text{a.s.}}
+%\newcommand{\leb}{\text{leb}}
+\newcommand{\cA}{{\mathcal A}}
+\newcommand{\cB}{{\mathcal B}}
+\newcommand{\cC}{{\mathcal C}}
+\newcommand{\cD}{{\mathcal D}}
+\newcommand{\cE}{{\mathcal E}}
+\newcommand{\cF}{{\mathcal F}}
+\newcommand{\cG}{{\mathcal G}}
+\newcommand{\cH}{{\mathcal H}}
+\newcommand{\cI}{{\mathcal I}}
+\newcommand{\cJ}{{\mathcal J}}
+\newcommand{\cK}{{\mathcal K}}
+\newcommand{\cL}{{\mathcal L}}
+\newcommand{\cM}{{\mathcal M}}
+\newcommand{\cN}{{\mathcal N}}
+\newcommand{\cP}{{\mathcal P}}
+\newcommand{\cQ}{{\mathcal Q}}
+\newcommand{\cR}{{\mathcal R}}
+\newcommand{\cS}{{\mathcal S}}
+\newcommand{\cT}{{\mathcal T}}
+\newcommand{\cW}{{\mathcal W}}
+\newcommand{\cX}{{\mathcal X}}
+\newcommand{\cV}{{\mathcal V}}
+\newcommand{\cZ}{{\mathcal Z}}
+\newcommand{\lebm}{{\mathfrak{m}}}
+\newcommand{\ocD}{\mathrm{Int}{(\mathcal D)}}
+%\newcommand{\aref}[1]{{\textup{\ref{#1}}}}
+\newcommand{\Id}{\text{Id}}
+\newcommand{\toP}{\overset{\mathrm{P}}{\longrightarrow}}
+\newcommand{\toas}{\overset{\mathrm{a.s.}}{\longrightarrow}}
+\newcommand{\tod}{\overset{\mathrm{d}}{\longrightarrow}}
+
+ \newcommand{\lyp}{{\mathcal V}} % NAME OF LYAPUNOV FUNCTION
+\newcommand{\genL}{\mathcal L}
+%\explosion time
+\newcommand{\taue}{\tau_{\mathcal{E}}}
+\newcommand{\re}{\mathrm{Re}}
+\newcommand{\im}{\mathrm{Im}}
+
+\newcommand{\sA}{\mathscr A}
+\newcommand{\sB}{\mathscr B}
+
+%nonreversible lifts
+\newcommand{\lwh}{{L^2(\wh\mu)}}
+\newcommand{\llwh}{{L^2(\lambda \otimes \wh\mu)}}
+\newcommand{\lmu}{{L^2(\mu)}}
+\newcommand{\llmu}{{L^2(\lambda \otimes \mu)}}
+\newcommand{\lkappa}{{L^2(\kappa)}}
+\newcommand{\tf}{\tilde f}
+\newcommand{\tg}{\tilde g}
+\newcommand{\Ltr}{{\mathcal L}_{\mathrm{tr}}}
+\newcommand{\Lv}{{\mathcal L}_{\mathrm{v}}}
+
+%\newcommand{\mysize}{\fontsize{3}{1}\selectfont}
+\newcommand{\mysize}{\rmfamily\fontsize{2}{1}\selectfont}
+
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\meanzero}{L^2_0(\mu_\sigma)}
+
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+\newcommand{\of}[0]{\circ}
+\newcommand{\parjk}[0]{\partial_j\partial_k}
+\newcommand{\markdate}[1]
+{\begin{FlushRight}\textit{\color{gray}#1}\end{FlushRight}}
+\newcommand{\semi}[1]{[\!|#1[\!|}
+
+\newcommand{\enumball}[1]{%
+  {\def\insertenumlabel{#1}%
+   \usebeamertemplate{enumerate item}}%
+}
+
+% Same thing, but the number comes from a \label (stays correct if items move)
+\newcommand{\enumref}[1]{\enumball{\ref*{#1}}}
+
+
+\excludecomment{norender}   % contents are skipped
+% \includecomment{norender} % swap to this line to render it again
+
+%%%%%%%%%%%%%%%% end preamble %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\DeclareBibliographyDriver{article}{%
+  \ifnameundef{author}{\printnames{editor}}{\printnames{author}}%
+  \setunit{\addperiod\space}%
+  \printfield[compactplain]{title}%
+  \setunit{\addperiod\space}%
+  \iffieldundef{journaltitle}
+    {\iffieldundef{booktitle}
+      {\printfield[compactarxiv]{eprint}}
+      {\printfield[compactplain]{booktitle}}}
+    {\printfield[compactplain]{journaltitle}}%
+  \setunit{\addcomma\space}%
+  \printfield[compactplain]{year}%
+  \finentry
+}
+\DeclareBibliographyAlias{book}{article}
+\DeclareBibliographyAlias{misc}{article}
+\DeclareBibliographyAlias{online}{article}
+\DeclareBibliographyAlias{unpublished}{article}
+\DeclareBibliographyAlias{inproceedings}{article}
+\DeclareBibliographyAlias{incollection}{article}
+\DeclareBibliographyAlias{report}{article}
+\DeclareBibliographyAlias{thesis}{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% bib ignore^ %%%%%%%%%%%%%%%%%
+
+\setbeamertemplate{enumerate items}[ball]
+
+
+
+\title{Tempered Bouncy Particle Sampler for Heavy-tailed Targets}
+\author{
+   \textbf{ Vinayak Niraj}\\ Department of Statistics \\
+   \vspace{8 mm}
+    (Joint work with Aleksandar Mijatovi\'c)
+}
+%\institute{
+   % \inst{1} University of Warwick \and
+    
+%}
+\date{\shortdate{\today}}
+
+
+
+\begin{document}
+\captionsetup[figure]{labelfont={bf}, name={Fig.}}
+
+
+\frame{\titlepage}
+
+\begin{frame}{Outline}
+    \tableofcontents[hideallsubsections]
+\end{frame}
+
+\section{Setting and main results}
+
+\begin{frame}{Bouncy Particle Sampler (BPS)}
+\small
+Aim: Sample from target $\color{blue}\mu(\ud x) \propto e^{-{U}(x)}\ud x$ on $\R^d$.
+
+
+\pause
+\medskip
+BPS targeting potential ${\color{blue}U(x)}$:
+
+\begin{equation*}
+    \begin{aligned}
+        X_t = X_0 &+ \int_0^t V_s \, \ud s\\
+        V_t =V_0  &+  \int_0^t (R_{\nabla U  (X_s)} V_{s-} - V_{s-}) \, \ud N_s^\mathrm{b} + \int_0^t(\tilde V_s - V_{s-}) \,\ud N_s^\mathrm{r}
+    \end{aligned}
+   %  \label{eq:TBP}
+   \tag{BPS}
+\end{equation*}
+$(N_t^\rb)_{t \geq 0}$ and $(N_t^\rr)_{t \geq 0}$ are counting processes corresponding to the ringing of \textit{bounce} clock and \textit{refresh clock} respectively.
+\end{frame}
+
+
+%\vspace{5mm}
+\begin{frame}{Bouncy Particle Sampler (BPS)}
+
+    %  Exact image positioning in Beamer
+
+
+% create TikZ picture environment
+\begin{tikzpicture}[remember picture, overlay]
+
+\node[] at ($(current page.center) + (-2.7, -0.6)$)
+{
+    \includegraphics[width=0.7\textwidth]{BPS.png}
+};
+
+ \node[anchor=north west, text width=0.6\paperwidth, inner sep=0pt] at ($(current page.center) + (-1.2, 2.1)$)
+{
+\begin{itemize}
+\item Between events: $\ud X_t = V_t\, \ud t $ and $\ud V_t = 0$.
+    \item \textit{Bounce} rate: $\lambda_{\rb}(x,v)=\ip{v}{{\color{blue}\nabla U(x)}}_+$,\\
+    {Bounce} map: $R_{\color{blue} \nabla U (x)} v \coloneqq v - 2|{\color{blue}\nabla U (x)}|^{-2}\langle v , {\color{blue} \nabla U (x)\rangle \nabla U (x) }$.
+    \item \textit{Refresh} rate: $\lambda_\rr > 0$ constant. $\tilde V_s \sim \cN(0, I_d)$
+\end{itemize}
+   % Between events: $\ud X_t = V_t\, \ud t $ and $\ud V_t = 0$.
+  %\textit{Bounce} rate: $\lambda_{\rb}(x,v)=\ip{v}{{\color{blue}\nabla U(x)}}_+$,\\ \textit{bounce} map $R_{\nabla U (x)} v \coloneqq v - 2|\nabla U (x)|^{-2}\langle v , \nabla U (x)\rangle {u}$.
+  % \textit{Refresh} rate: $\lambda_\rr > 0$ constant. $\tilde V_s \sim \cN(0, I_d)$
+};
+
+\end{tikzpicture}
+
+
+  
+
+
+
+\end{frame}
+
+\begin{frame}{Problem: heavy tails defeats BPS}
+Main example \textbf{(ME)}: 
+\begin{align*}
+    \text{Density:} \quad {\color{blue}e^{-U(x)}} &\propto \frac{1}{(1 + |x|)^{d + r}}, \quad \text{ for $r>0$};\\ 
+\text{Potential:} \quad {\color{blue}U(x)}&\asymp (d+r)\log |x|, \quad  \text{ as $|x|\to\infty$}.
+\end{align*}
+
+\pause
+        \begin{itemize}
+  \item {Bounce} rate
+  $\lambda_{\rb}(x,v)=\ip{v}{{\color{blue}\nabla U(x)}}_+$.
+  \item In \textbf{(ME)}, $|{\color{blue}\nabla U(x)}|\to0$ as $|x|\to\infty$
+  making {bounce clock} inactive in tails.
+  \item {Refresh} $\tilde V_s\sim \cN(0,I_d) = O(1)$. Therefore, $V_t$ is bounded with high probability, implying 
+  %(with constant refresh rate $\lambda_\rr > 0$), 
+ $\lambda_{\rb}(x,V_t)\to0$ as $|x|\to\infty$. (Random-Walk behaviour in tails.)
+ \item Hence $\|\mathrm{Law}(X_t)-\mu\|_{\textrm{TV}} \rightarrow 0$ 
+  \textbf{only polynomially} as $t\to\infty$    
+    \cite{roberts_polynomial_2023, christophe_andrieu_subgeometric_2021}.
+\end{itemize}
+
+\pause
+ \textbf{Goal}: {\color{purple} increase
+  the tail velocity scale to obtain exponential convergence, while retaining piece-wise linear trajectories.}
+
+
+
+
+\end{frame}
+
+\begin{frame}{Tempered Bouncy Particle Sampler}
+\small
+Choose smooth $\color{red} \sigma:\R^d\to[1,\infty)$ and define the Hamiltonian
+\[
+H(x,v)={\color{blue}U(x)}+\frac{|v|^2}{2{\color{red}\sigma^2(x)}}
++d\log{\color{red}\sigma(x)}.
+\]
+
+\begin{equation}
+    \begin{aligned}
+        X_t = X_0 &+ \int_0^t V_s \, \ud s,\\
+        V_t =V_0  &+  \int_0^t (R_{\nabla_x H  (X_s, V_{s-})} V_{s-} - V_{s-}) \, \ud N_s^\mathrm{b} + \int_0^t(\tilde V_s - V_{s-}) \,\ud N_s^\mathrm{r},
+    \end{aligned}
+     \label{eq:TBP} \tag{T-BPS}
+\end{equation}
+
+\begin{itemize}
+  \item As in BPS, between events: $\ud X_t=V_t \, \ud t$, $\ud V_t=0$.
+  \item Bounce rate:
+  $\lambda_{\rb}(x,v)=\ip{v}{\nabla_xH(x,v)}_+$ with jump $v\mapsto R_{\nabla_xH(x,v)}v$.
+  \item Refresh rate $\lambda_{\rr}$:
+  $\tilde V\sim\kappa_x=\cN(0,{\color{red}\sigma^2(x)}I_d)$ (position-dependent refresh distribution).
+\end{itemize}
+%Linear flow with paths that are continuous in position and locally bounded rate $\lambda_\rb$ imply non-explosion.
+\end{frame}
+
+\begin{frame}{Invariant law of T-BPS and the role of tempering}
+%\small
+With $H(x,v)={\color{blue}U(x)}+\frac{|v|^2}{2{\color{red}\sigma^2(x)}}
++d\log{\color{red}\sigma(x)}$, invariant law of T-BPS is
+\[
+\mu_\sigma(\ud x,\ud v)
+={\color{blue}\mu(\ud x)}\,\kappa_x(\ud v)
+\propto e^{-H(x,v)}\ud x\,\ud v.
+\]
+\begin{itemize}
+  \item The position marginal remains exactly $\color{blue}\mu$.
+  \pause
+  \item Refresh at $X_t = x$ follows $\tilde V_t\sim\kappa_{x}=\cN(0,{\color{red}\sigma^2(x)}I_d)$. Thus typical magnitude 
+  $$|V_t|\asymp\,{\color{red}\sigma(x)} \quad \text{and} \quad \lambda_\rb(x, V_t) \asymp {\color{red}\sigma(x)} |\nabla U(x)|.$$
+  Guess: $\color{red}\sigma$ should be chosen to keep $\lambda_\rb(x, V_t) \asymp 1$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Results: I}
+\small
+\renewcommand{\arraystretch}{1.35}
+Set $\langle x \rangle \coloneqq \sqrt{1 + |x|^2}$ for $x \in \R^d$. Define the semigroup $\cP_t f(x, v) \coloneqq \E_{(x, v)}[f(X_t, V_t)]$ %(where $f$ is a test function.)
+\smallskip
+\pause
+\setlength{\fboxsep}{2pt}
+\fbox{\parbox{\linewidth}{\textbf{Theorem}\cite{mijatović2026hypocoercivitytemperedbouncyparticle} For the below cases, we have that
+    $$\|\cP_t f \|_{L^2(\mu_\sigma)}^2 \leq 3 e^{- \nu t} \|f\|^2_{L^2(\mu_\sigma)}  \quad \text{for $f$ with $\mu_\sigma(f) = 0$.}$$
+    }
+}
+\begin{center}
+\begin{onlyenv}<2>
+      \begin{tabular}{l | l | l }
+Target potential $\color{blue}U(x)$
+& $\color{red}\sigma(x)$ & $\nu^{-1}$
+\\
+\midrule
+Polynomial $(d+r)\log\langle x\rangle$, $r > 0$
+& $\langle x\rangle$ & $O(d^5)$\\
+Sub-exponential $\langle x\rangle^p$, $0<p<1$
+& $\langle x\rangle^{1-p}$ & $O(d^5)$
+\\
+Exponential or thinner 
+& $1$ & $O(1)$
+\end{tabular}
+\end{onlyenv}
+\begin{onlyenv}<3->
+       \begin{tabular}{l | l | l | l}
+Target potential $\color{blue}U(x)$
+& $\color{red}\sigma(x)$ & $\nu^{-1}$ & Mixing time in $\chi^2$
+\\
+\midrule
+Polynomial $(d+r)\log\langle x\rangle$, $r > 0$
+& $\langle x\rangle$ & $O(d^5)$ & $O(d^6)$\\
+Sub-exponential $\langle x\rangle^p$, $0<p<1$
+& $\langle x\rangle^{1-p}$ & $O(d^5)$ & $O(d^6)$
+\\
+Exponential or thinner 
+& $1$ & $O(1)$ & $O(d)$
+\end{tabular}
+\end{onlyenv}
+\end{center}
+\begin{onlyenv}<3>
+    { Previously $O(\exp(d))$ mixing time has been found in~\cite{andrieu_weak_2026} for Random Walk Metropolis on heavy tails.}
+\end{onlyenv}
+\begin{onlyenv}<4>
+    Note: the same $\color{red}\sigma$ remains valid under bounded
+perturbations of $\color{blue}U$.
+Hence multimodality and anisotropy are allowed
+away from the tails.
+\end{onlyenv}
+
+%\hfill{\scriptsize
+%\cite{cattiaux_functional_2010,bobkov_weighted_2009}}
+\end{frame}
+
+
+
+
+
+
+
+\section{Intro to Hypocoercivity}
+\begin{frame}
+    Consider the overdamped Langevin dynamics (OLD) with invariant distribution $\color{blue}\mu(\ud x)\propto e^{-{U}(x)}\ud x$ on $\R^d$ given by the SDE:
+$$\ud Y_t = - \nabla U (Y_t)\, \ud t + \sqrt{2} \,\ud W_t, \quad t \geq 0.$$
+\only<2>{\color{purple} Note: This is a reversible process.}
+
+%\begin{onlyenv}<3->
+    \begin{itemize}
+        \item<3-> Define the corresponding semigroup $(\cS_t)_{t \geq 0}$ by $\cS_t f(y) \coloneqq \E_y[f(Y_t)]$.
+        \item<4-> \color{purple}Aim: study rate of convergence $\cS_t f  \rightarrow  \mu(f)$  (i.e. the speed of $\cS_t f \rightarrow 0$ for $f \in L^2(\mu)$ with $\mu(f)=0$).
+        \item<5-> Therefore, we look at $\frac{\ud}{\ud t } \|\cS_t f \|_{L^2(\mu)}^2$ for $f$ with $\mu(f) = 0$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \begin{itemize}
+        \item Using chain rule, we get
+        $$-\frac{\ud }{\ud t} \|\cS_t f \|_{L^2(\mu)}^2=-\frac{\ud}{\ud t }\langle \cS_t f, \cS_t f \rangle_{L^2(\mu)} = 2\langle \cS_t f, -\cL_0 \cS_t f \rangle_{L^2(\mu)}, $$
+        where $\cL_0 = -\nabla^\star \nabla$ is the generator of the semigroup $(\cS_t)_{t \geq 0}$ of the Overdamped Langevin dynamics (OLD) $\ud Y_t = - \nabla U (Y_t)\, \ud t + \sqrt{2} \,\ud W_t$.
+        \item<2-> \textbf{Def.:}  $\cL_0$ is \textbf{coercive} if there exists $m > 0$ such that
+        $$\langle g, -\cL_0 g \rangle_{L^2(\mu)} \geq m\| g \|_{L^2(\mu)}^2 \text{ for all $g \in \mathrm{Dom}(\cL_0)$ with $\mu(g) = 0$}.$$
+        \item
+        \begin{onlyenv}<3>
+            Consequence of coercivity:
+        $$\frac{\ud }{\ud t} \|\cS_t f \|_{L^2(\mu)}^2 \leq -2 m  \|\cS_t f \|_{L^2(\mu)}^2 \xRightarrow[\text{Gr\"onwall}]{} \|\cS_t f \|_{L^2(\mu)}^2 \leq e^{-2mt} \|f\|^2_{L^2(\mu)}. $$
+        \end{onlyenv}
+        \item
+        \begin{onlyenv}<4>
+            Coercivity of $\cL_0 = - \nabla^\star \nabla$ $\Leftrightarrow$ Poincar\'e-inequality for $\mu$.
+        $$\| \nabla f \|_{L^2(\mu)}^2 \geq m \| f\|^2_{L^2(\mu)} \quad \text{for all $f$ differentiable with $\mu(f) = 0$} .$$
+        \end{onlyenv}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    Next, consider the underdamped Langevin dynamics (ULD) with invariant distribution $\tilde \mu = \mu \otimes \kappa$ (where $\kappa$ is the Gaussian on $\R^d$), given by the following SDE on $\R^d \times \R^d$.
+    \begin{align*}
+        \ud X_t &= V_t \, \ud t,\qquad
+        \ud V_t = - \nabla U (X_t)\, \ud t  - \lambda V_t\, \ud t  +  \sqrt{2\lambda} \, \ud W_t. 
+    \end{align*}
+    \pause
+    The semigroup of the above has the generator
+    $$\tilde \cL = \underbrace{v \cdot \nabla_x - \nabla U \cdot \nabla_v}_{\Ltr \text{ (transport part)}} + \lambda \underbrace{(-\nabla_v^\star \nabla_v)}_{\Lv \text{ (OU part)}}.$$
+\end{frame}
+\begin{frame}
+$$\tilde \cL = \underbrace{v \cdot \nabla_x - \nabla U \cdot \nabla_v}_{\Ltr \text{ (transport part)}} + \lambda \underbrace{(-\nabla_v^\star \nabla_v)}_{\Lv \text{ (OU part)}}$$
+    This is \textbf{non-coercive}:
+    \begin{align*}
+        \langle g, - \tilde \cL g \rangle_{L^2(\tilde \mu)} = \underbrace{\langle g, -  \Ltr g \rangle_{L^2(\tilde \mu)}}_{ = 0 \text{ as } \Ltr^\star = - \Ltr.} + \lambda \langle g, -  \Lv g \rangle_{L^2(\tilde \mu)}= \lambda \|\nabla_v g \|^2_{L^2(\tilde \mu)}.
+    \end{align*}
+    and $\|\nabla_v g \|_{L^2(\tilde \mu)}^2 \ngeq m \|g \|_{L^2(\tilde \mu)}^2 $ for any $m > 0$ and $g$ independent of $v$ variable.
+
+\pause
+\medskip
+\color{purple} Intuition: "Randomness" only seeps into the $v$ variable at any instant, whereas the norm $\|\cdot \|_{L^2(\tilde \mu)}$ measures fluctuations in both $x$ and $v$ variables.\\
+\medskip 
+It takes time for randomness to enter $x$.
+\end{frame}
+
+\begin{frame}{A much simpler kinetic example: pendulum with friction}
+    \begin{columns}
+    \column{0.3\textwidth}
+    \begin{align*}
+        \frac{\ud}{\ud t } x_t = v_t,\qquad
+         \frac{\ud}{\ud t } v_t = - x_t - v_t.
+    \end{align*}
+    \includegraphics[width=1.1\textwidth]{pendulum_arcs.png}
+
+    \column{0.7\textwidth}
+    \begin{itemize}
+        \item<2-> Want to study exponential decay to $(x, v) = (0, 0)$.
+        \item<3-> Guess: study decay of energy/norm
+        $$\frac{1}{2}\frac{\ud }{\ud t }(x_t^2 + v_t^2) = - v_t^2 \nleq -m(x_t^2 + v_t^2),$$
+        for any $m > 0$. Doesn't work.
+        \item<4-> Ans: Choose $V(x, v) = x^2 + v^2 +  xv$. Then
+        $$\frac{\ud }{\ud t } V(x_t , v_t) \leq - V(x_t, v_t) \Rightarrow V(x_t, v_t) \leq e^{-t} V(x_0, v_0). $$
+
+        \item<5->
+        {\color{purple}Twisting the norm makes it coercive! And $$\frac{1}{2}(x^2 + v^2)\leq V(x, v) \leq \frac{3}{2} (x^2 + v^2).$$}
+    \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Operator analogue: Twisted $H^1$ norms}
+For the underdamped Langevin dynamics semigroup $( \cP_t)_{t \geq 0}$, 
+\cite{villani_hypocoercivity_2006} defines twisted $H^1$ norm
+$$\cV (f) \coloneqq \| f \|_{L^2(\tilde \mu)}^2 + a \|\nabla_x f \|^2_{L^2(\tilde \mu)} +b \langle \nabla_x f, \nabla_v f \rangle_{L^2(\tilde \mu)} + c \|\nabla_v f\|^2_{L^2(\tilde \mu)}.$$
+\pause 
+Then we have coercivity. I.e., there exists a constant $ m_{H^1} > 0$ such that
+$$\frac{\ud  }{\ud t } \cV( \cP_t f) \leq - m_{H^1} \cV ( \cP_t f).$$
+    
+\end{frame}
+
+\begin{frame}{Another approach: Time averaging}
+Evolve the process along a time interval $[0, \tau]$, and accumulate coercivity.\cite{albritton_variational_2024}\\
+\medskip
+\textbf{Flow Poincar\'e inequality\cite{eberle_non-reversible_2026}} There exists $m_\tau > 0$ such that
+$$\int_0^\tau \langle \cP_t f, -\tilde \cL \cP_t f \rangle_{L^2(\tilde \mu)} \,\ud t  \geq m_\tau \int_0^\tau \|\cP_t f\|^2_{L^2(\tilde \mu)}\, \ud t, $$
+ even though $\nexists\, m > 0$ such that $\langle \cP_t f ,- \tilde \cL \cP_t f \rangle_{L^2(\tilde \mu)} \geq m \|\cP_t f \|^2_{L^2(\tilde \mu)}$.
+
+
+\medskip
+    This gives exponential decay rates for the ULD semigroup.
+\end{frame}
+
+\begin{frame}{Yet another approach: DMS Hypocoercivity}
+ Use the following Lyapunov functional \cite{dolbeault_hypocoercivity_2010, fan_sharp_2026}:
+    $$\cV_\delta (f) \coloneqq \frac{1}{2}\|f\|_{L^2(\tilde \mu)}^2 - \delta\langle f, \underbrace{(m - \cL_0)^{-1} \Pi \Ltr^\star}_{\cA} f \rangle_{L^2(\tilde \mu)} \quad \text{for $\delta > 0$ sufficiently small}   $$
+     and the velocity-averaging operator $\Pi f (x) = \int_{\R^d}f(x, w) \kappa (\ud w )$.
+    
+    With $\cE_\delta(\cP_t f ):=-\frac{\ud }{\ud t } \cV_\delta(\cP_t f)$, we get $$\cE_\delta(f) \geq  m_\delta\cV_\delta(f),\quad \text{for $f$ with $\tilde\mu(f) = 0$.}$$
+    %$$\cE_\delta(f) = \langle f, - \tilde\cL f \rangle_{L^2(\tilde \mu )} + \delta \langle f, \cA \tilde\cL f \rangle_{L^2(\tilde \mu )} +\delta \langle \tilde\cL f, \cA  f \rangle_{L^2(\tilde \mu )}  \quad   $$
+    \pause
+
+      \textbf{Ingredients:}
+    \begin{itemize}
+        \item The ULD ($\tilde \cL$) has to be the \textbf{second-order lift}~\cite[Def.~1]{eberle_convergence_2025} of the OLD ($\cL_0$):
+        $$ \Pi\Ltr^\star \Ltr g  = -\cL_0 g  ,\quad \Pi \Ltr g  = 0 \text{ for $g \in \mathrm{Dom}(\cL_0)$.}$$
+        \item $\cL_0$ has to be coercive. (A Poincar\'e inequality needs to hold for $\mu$.)  
+    \end{itemize}
+     
+\end{frame}
+
+\begin{frame}{Second-order lift: scaling limits?}
+    $$\tilde\cL = \Ltr +  \lambda \Lv$$
+    where $\Ltr$ is a \textit{transport} part, and $\Lv$ is a \textit{collision} part (only in velocity). $\Pi$ velocity averaging operator.
+    \begin{columns}
+        \column{0.45\textwidth}
+        \textbf{Averaging:}
+        $$\tilde \cL^\epsilon = \Ltr + \frac{1}{\epsilon} \cL_v,$$
+        $$\lim_{\epsilon \rightarrow 0} \cL^\epsilon g(x) = \Pi\, \Ltr g(x).$$
+        \column{0.45\textwidth}
+        \textbf{Homogenization:}
+        $$\tilde \cL^\epsilon = \frac{1}{\epsilon}\left(\Ltr + \frac{1}{\epsilon} \cL_v\right)$$
+        $$\lim_{\epsilon \rightarrow 0} \cL^\epsilon g(x) = -\Pi\, \Ltr\Lv^{-1}\Ltr g(x)$$
+        And if $\Lv \Ltr \Pi = \Ltr^\star \Pi$ holds then, 
+        $$\lim_{\epsilon \rightarrow 0} \cL^\epsilon g(x) = -\Pi\, \Ltr^\star\Ltr g(x)$$
+    \end{columns}
+\end{frame}
+
+\section{Towards heavy tails}
+\begin{frame}{No Poincar\'e inequality for heavy tailed $\color{blue}\mu$}
+   Overdamped Langevin $\cL_0 = -\nabla^\star \nabla $ is no more coercive:\\
+   \medskip
+       $\nexists \, m > 0$ such that 
+        \begin{align*}m\|g\|_{L^2(\mu)}^2 &\leq \int_{\R^d}|\nabla g(x)|^2\,\ud\mu(x) \quad \forall g \text{ with } \mu(g) = 0\\
+        \Leftrightarrow \|g\|_{L^2(\mu)}^2 &\leq \int_{\R^d} \frac{1}{m} |\nabla g (x)|^2\, \ud \mu (x).
+        \end{align*}
+        \pause
+       \textbf{To accommodate heavy tails:} replace constant $\frac{1}{m}$ with weight $\sigma^2(\cdot)$.\\
+       \smallskip
+       \textbf{Weighted Poincar\'e inequality: }
+       \begin{align*}
+           \|g \|^2_{L^2(\mu)} \leq \int_{\R^d} \sigma^2 |\nabla g |^2\, \ud \mu
+            \quad \forall g \text{ with } \mu(g) = 0
+       \end{align*}
+       
+
+  %      \begin{onlyenv}<2>
+   %        \textbf{ Weak Poincar\'e inequality} $$\|g\|^2_{L^2(\mu)} \leq s \|\nabla g \|^2_{L^2(\mu)} + \beta (s) \|g\|_{L^\infty(\mu)}^2 \quad \forall s > 0 \text{ and } g \text{ with } \mu(g) = 0.$$
+           
+    %       In \cite{christophe_andrieu_subgeometric_2021}, subexponential convergence of BPS is established under this assumption.
+     %   \end{onlyenv}
+          
+   % \begin{onlyenv}<3>
+    %     \textbf{Weighted Poincar\'e inequality} 
+     %       $$ \|g\|^2_{L^2(\mu)} \leq \int_{\R^d} \sigma^2 |\nabla g |^2 \ud \mu \quad \text{ for all } g \text{ with } \mu(g) = 0
+      %      $$
+       %     In \cite{brigati_explicit_2025}, subexponential convergence of ULD is established under this assumption. 
+    %\end{onlyenv}        
+\end{frame}
+\begin{frame}
+ \textbf{Weighted Poincar\'e inequality: }
+       \begin{align*}
+           \|g \|^2_{L^2(\mu)} &\leq \int_{\R^d} \sigma^2 |\nabla g |^2\, \ud \mu
+            \quad \forall g \text{ with } \mu(g) = 0\\
+            &= \langle g,  \nabla^\star \sigma^2 \nabla g \rangle_{L^2(\mu)}
+       \end{align*}
+       gives coercivity of generator $\cL_\sigma = - \nabla^\star \sigma^2 \nabla $ of the $\R^d$-valued SDE
+        \begin{equation*}
+    \ud Y_t =   \left( 2 \sigma(Y_t) \nabla \sigma(Y_t) - \sigma^2(Y_t) \nabla U (Y_t)\right) \ud t + \sqrt 2  \sigma(Y_t) \,\ud W_t.
+    \end{equation*}
+    This is the Tempered Langevin dynamics (TLD), which is reversible with stationary distribution $\color{blue} \mu(\ud x) \propto  e^{-U(x)} \ud x $.\\
+    \medskip
+\pause 
+We show that the T-BPS generator $\cL$ is a \textbf{second-order lift} of the TLD generator $\cL_\sigma$.
+
+    
+\end{frame}
+
+\begin{frame}{Hypocoercivity for T-BPS semigroup $(\cP_t)_{t \in \R_+}$}
+With T-BPS transport part
+$$ \Ltr f  (x, v) = \langle v, \nabla_x f(x, v)  \rangle + \langle v,\nabla_x H(x, v)  \rangle_+ (f(x, R_{\nabla_x H(x, v)} v ) - f(x, v)),$$
+we propose the Lyapunov functional
+$$\cV_\delta (f) \coloneqq \frac{1}{2}\|f\|_{L^2(\mu_\sigma)}^2 - \delta\langle f, (m - \cL_\sigma)^{-1} \Pi \Ltr^\star f \rangle_{L^2(\mu_\sigma)}  \quad \text{for } \delta > 0. $$    
+    Let $\cE_\delta$ be the functional such that $-\frac{\ud}{\ud t} \cV_\delta (\cP_t f ) = \cE_\delta (\cP_t f )$.
+
+\fbox{\parbox{\linewidth}{\textbf{Lemma }%\cite{mijatović2026hypocoercivitytemperedbouncyparticle} 
+ Let (A0)--(A2) hold (see next slide).
+    For $\delta$ small enough,
+    \begin{enumerate}
+        \item $\exists \nu > 0$ such that $\cE_\delta (f) \geq \nu \cV_\delta (f)$ for all $f$ with $\mu_\sigma(f) = 0$.
+        \item $\exists c, C > 0$ such that $$c\|f \|_{L^2( \mu_\sigma)}^2\leq \cV_\delta (f) \leq C\|f \|_{L^2( \mu_\sigma)}^2 \quad \text{for all $f \in L^2(\mu_\sigma)$}.$$
+    \end{enumerate}
+}}
+\end{frame}
+
+\begin{frame}{Results: II}
+%\small
+\textbf{(A0) Weighted Poincar\'e inequality:}
+${\color{OliveGreen}m}\norm{g}^2_{\color{blue}L^2(\mu)}
+\leq\int {\color{red}\sigma^2}|\nabla g|^2\,{\color{blue}\ud\mu}$
+
+\bigskip
+
+\textbf{(A1) Tempering bounds:}
+$|\nabla\sigma|, \sigma|\nabla^2\sigma|_F, \sigma|{\nabla U}|\le M< \infty $
+
+\bigskip
+
+\textbf{(A2) Weighted  curvature lower bound:}\quad
+${\color{red}\sigma^2}{\color{blue}\nabla^2U}\succeq-{\color{orange}K}I_d$
+
+
+
+\fbox{\parbox{\linewidth}{\textbf{Theorem}\cite{mijatović2026hypocoercivitytemperedbouncyparticle}
+Under (A0)--(A2),
+\[
+\norm{\cP_t f}_{L^2(\mu_\sigma)}^2
+\le 3e^{-\nu t}\norm f_{L^2(\mu_\sigma)}^2,
+\qquad \text{$f$ with $\mu_\sigma(f) = 0$.}
+\]
+With $K_0 \lesssim d^3 M^2 {\color{OliveGreen}m^{-1}}{\color{orange} K} $, the explicit rate is
+\[
+\nu^{-1}=\frac{3}{\lambda_{\rr}}
+\left[
+4+\left(
+2\sqrt{K_0}+\frac{\lambda_{\rr}}{2\sqrt {\color{OliveGreen} m}}
+\right)^2
+\right].
+\]
+%Thus heavy-tailed targets have exponential convergence
+%after state-dependent tempering.
+}}
+
+\end{frame}
+
+\begin{frame}{References}
+  \renewcommand*{\bibfont}{\tiny}
+  \printbibliography
+\end{frame}
+\end{document}
+\section{Hypocoercivity of TBPS}
+
+\begin{frame}{Recap: Tempered Bouncy Particle Sampler}
+\small
+Choose smooth $\color{red} \sigma:\R^d\to[1,\infty)$ and define the Hamiltonian
+\[
+H(x,v)={\color{blue}U(x)}+\frac{|v|^2}{2{\color{red}\sigma^2(x)}}
++d\log{\color{red}\sigma(x)}.
+\]
+
+\begin{equation}
+    \begin{aligned}
+        X_t = X_0 &+ \int_0^t V_s \, \ud s,\\
+        V_t =V_0  &+  \int_0^t (R_{\nabla_x H  (X_s, V_{s-})} V_{s-} - V_{s-}) \, \ud N_s^\mathrm{b} + \int_0^t(\tilde V_s - V_{s-}) \,\ud N_s^\mathrm{r},
+    \end{aligned}
+     \label{eq:TBP} \tag{T-BPS}
+\end{equation}
+
+\begin{itemize}
+  \item As in BPS, between events: $\ud X_t=V_t \, \ud t$, $\ud V_t=0$.
+  \item Bounce rate:
+  $\lambda_{\rb}(x,v)=\ip{v}{\nabla_xH(x,v)}_+$ with jump $v\mapsto R_{\nabla_xH(x,v)}v$.
+  \item Refresh rate $\lambda_{\rr}$:
+  $\tilde V\sim\kappa_x=\cN(0,{\color{red}\sigma^2(x)}I_d)$ (position-dependent refresh distribution).
+\end{itemize}
+%Linear flow with paths that are continuous in position and locally bounded rate $\lambda_\rb$ imply non-explosion.
+\end{frame}
+
+\begin{frame}{Recap: Invariant law of T-BPS}
+%\small
+With $H(x,v)={\color{blue}U(x)}+\frac{|v|^2}{2{\color{red}\sigma^2(x)}}
++d\log{\color{red}\sigma(x)}$, invariant law of T-BPS is
+\[
+\mu_\sigma(\ud x,\ud v)
+={\color{blue}\mu(\ud x)}\,\kappa_x(\ud v)
+\propto e^{-H(x,v)}\ud x\,\ud v.
+\]
+\end{frame}
+
+
+\begin{frame}{Generator of T-BPS}
+    Define the operators
+    \begin{align*}
+        \Ltr f  (x, v) &= \langle v, \nabla_x f(x, v)  \rangle + \langle v,\nabla_x H(x, v)  \rangle_+ (f(x, R_{\nabla_x H(x, v)} v ) - f(x, v)),\\
+        \Lv &= \Pi - I,
+    \end{align*}
+     with the velocity-averaging operator $\Pi f (x, v) \coloneqq \int_{\R^d} f(x, w ) \,\kappa_x(\ud w )$.
+     
+     \smallskip Let $(\cL, \mathrm{Dom}(\cL))$ denote the generator of $(\cP_t)_{t \geq 0}$. 
+
+    \begin{theorem}
+    (I) $\mu_\sigma$ is an invariant distribution for $(\cP_t)_{t \in \R_+}$.\\
+         (II) For $f \in C_c^1(\R^d \times \R^d) \subseteq \mathrm{Dom}(\cL)$, $ \cL f = \Ltr f + \lambda_\rr\Lv f$. 
+    \end{theorem}
+\end{frame}
+
+\begin{frame}{Hypocoercivity for T-BPS}
+    The generator of the T-BPS also lacks coercivity: $\langle g, - \cL g \rangle_{L^2(\mu_\sigma)} = 0 $ for $g$ independent of the $v$ variable.
+    
+    \smallskip
+    
+    Hence, we build a similar hypocoercivity framework for the T-BPS:
+
+    \begin{itemize}
+    \pause
+        \item The T-BPS generator $\cL$ is a \textbf{second-order lift} of the \textbf{Tempered Langevin dynamics} (TLD) generator $\cL_\sigma = - \nabla^\star \sigma^2 \nabla$.
+        
+        \smallskip
+        
+        TLD process:
+        \begin{equation*}
+    \ud Y_t =   \left( 2 \sigma(Y_t) \nabla \sigma(Y_t) - \sigma^2(Y_t) \nabla U (Y_t)\right) \ud t + \sqrt 2  \sigma(Y_t) \,\ud W_t %\label{eq:templangevin}\tag{TLD}
+\end{equation*}
+
+\pause
+\item Coercivity of TLD generator $\cL_\sigma$: want existence of $m > 0$ such that
+\begin{align*}
+    \langle g, -\cL_\sigma g \rangle_{L^2(\mu)} &\geq m \|g\|_{L^2(\mu)}^2 \quad \text{ for all $g \in \mathrm{Dom}(\cL_\sigma)$ with $\mu(g) = 0$}\\
+    \Leftrightarrow \int \sigma^2 |\nabla g |^2 \ud \mu &\geq m \|g\|_{L^2(\mu)}^2 \quad \text{ The weighted Poincar\'e inequality!}
+\end{align*}
+     
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Coercivity in $\cV_\tau$ and Hypocoercivity}
+Let $\cE_\tau$ be a functional such that $-\frac{\ud}{\ud t} \cV_\tau (\cP_t f ) = \cE_\tau (\cP_t f )$.
+\begin{theorem}
+    Let Assumptions (A0)--(A2) hold.
+    For $\tau$ carefully chosen,
+    \begin{enumerate}
+        \item $\exists \nu > 0$ such that $\cE_\tau (f) \geq \nu \cV_\tau (f)$ for all $f \in \mathrm{Dom}(\cL)$ with $\mu_\sigma(f) = 0$.
+        \item $\exists c, C > 0$ such that $$c\|f \|_{L^2( \mu_\sigma)}^2\leq \cV_\tau (f) \leq C\|f \|_{L^2( \mu_\sigma)}^2 \quad \text{for all $f \in L^2(\mu_\sigma)$}.$$
+    \end{enumerate}
+    
+\end{theorem}
+
+\pause 
+Using Gr\"onwall on \enumball{1}, we have $\cV_\delta (\cP_t f) \leq e^{- \nu t } \cV_\delta(f)$.
+
+    \smallskip 
+    
+    Using \enumball{2}, this gives the required result: $$\|\cP_t f\|_{L^2(\mu_\sigma)}^2 \leq (C/c)e^{- \nu t } \|f\|^2_{L^2(\mu_\sigma)}.$$
+    
+\end{frame}
+
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,6 @@
+{{- /* Renders data/teaching.yaml in file order: {{< teaching >}} */ -}}
+<ul>
+  {{- range hugo.Data.teaching }}
+  <li><strong>{{ .code }}</strong> {{ .title }} — {{ .when }}</li>
+  {{- end }}
+</ul>

@@ -1,0 +1,31 @@
+<style>
+  .profile {
+    float: right;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 0 1em 1.5em;
+  }
+  .clear { clear: both; }
+  @media (max-width: 600px) {
+    .profile { float: none; display: block; margin: 0 auto 1em; }
+  }
+  .pub-year { margin-bottom: 0.3em; }
+  ul.pubs, ul.projects { list-style: none; padding-left: 0; }
+  ul.pubs li, ul.projects li { margin-bottom: 1.1em; line-height: 1.45; }
+  .pub-title { font-weight: 600; }
+  .pub-note { color: #c0392b; }
+  .pub-links a { font-size: 0.9em; margin-right: 0.3em; }
+</style>
+
+{{- if or .Params.math site.Params.math }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false},
+    {left: '\(', right: '\)', display: false},
+    {left: '\[', right: '\]', display: true}]});"></script>
+{{- end }}

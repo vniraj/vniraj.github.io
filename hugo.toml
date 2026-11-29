@@ -1,0 +1,42 @@
+baseURL = "https://example.com/"   # TODO: set to your real URL (e.g. https://username.github.io/)
+theme = "hugo-bearblog"
+
+title = "Vinayak Niraj"
+author = "Vinayak Niraj"
+copyright = "© 2026 Vinayak Niraj"
+locale = "en-GB"
+
+enableRobotsTXT = true
+
+disableKinds = ["taxonomy"]
+ignoreErrors = ["error-disable-taxonomy"]
+
+[params]
+  description = "Vinayak Niraj — PhD student in Statistics at the University of Warwick, working on stochastic processes and sampling algorithms."
+  favicon = "images/favicon.svg"
+  images = ["images/share.png"]
+  title = "Vinayak Niraj"
+
+  # Your name exactly as it appears in author lists — it is bolded in /publications.
+  authorName = "V. Niraj"   # TODO: match how your name appears in author lists
+
+  # Set to true to also load KaTeX on every page (otherwise use `math = true` per page).
+  math = false
+
+  # hideMadeWithLine = true
+
+# Allow raw HTML inside Markdown (handy for small layout tweaks).
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.highlight]
+  style = "friendly"
+  lineNos = false
+  codeFences = true
+
+# Keep LaTeX untouched by Markdown so KaTeX can render it.
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]

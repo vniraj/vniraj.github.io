@@ -1,0 +1,33 @@
+{{- /* Renders data/publications.yaml, newest first.
+       {{< publications >}}                 grouped under a heading per year
+       {{< publications years="false" >}}   one flat list (venue shows the year)
+       {{< publications type="journal" >}}  filter by type */ -}}
+{{- $pubs := hugo.Data.publications -}}
+{{- with .Get "type" }}{{ $pubs = where $pubs "type" . }}{{ end -}}
+{{- $me := site.Params.authorName -}}
+{{- $byYear := ne (.Get "years") "false" -}}
+{{- $years := slice -}}
+{{- range $pubs }}{{ $years = $years | append .year }}{{ end -}}
+{{- if not $byYear }}<ul class="pubs">{{ end }}
+{{- range (sort ($years | uniq) "value" "desc") }}
+{{- $y := . }}
+{{- if $byYear }}
+<h2 class="pub-year">{{ $y }}</h2>
+<ul class="pubs">
+{{- end }}
+  {{- range where $pubs "year" $y }}
+  <li>
+    <span class="pub-title">{{ .title }}</span><br>
+    <span class="pub-authors">{{ if $me }}{{ replace .authors $me (printf "<strong>%s</strong>" $me) | safeHTML }}{{ else }}{{ .authors }}{{ end }}</span><br>
+    <em class="pub-venue">{{ .venue }}</em>{{ if not $byYear }}, {{ $y }}{{ end }}{{ with .note }} · <span class="pub-note">{{ . }}</span>{{ end }}
+    {{- with .links }}<br>
+    <span class="pub-links">{{ range $label, $url := . }}<a href="{{ $url }}">[{{ $label }}]</a> {{ end }}</span>
+    {{- end }}
+  </li>
+  {{- end }}
+{{- if $byYear }}
+</ul>
+{{- end }}
+{{- end }}
+{{- if not $byYear }}
+</ul>{{ end }}
