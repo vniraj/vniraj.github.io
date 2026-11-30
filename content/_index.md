@@ -21,12 +21,6 @@ working under the supervision of [Prof. Aleksandar Mijatović](https://aleks-mij
 
 {{< publications years="false" >}}
 
-### Teaching
-
-Graduate Teaching Assistant, Department of Statistics, University of Warwick:
-
-{{< teaching >}}
-
  Links: [Google Scholar](https://scholar.google.co.uk/citations?user=M85shfoAAAAJ) · [LinkedIn](https://www.linkedin.com/in/vinayak-niraj-5bb0291b4/)
 
 <!-- TODO: more links, e.g.
