@@ -16,8 +16,8 @@ working under the supervision of [Prof. Aleksandar Mijatović](https://aleks-mij
 ### Research interests
 
 - Heavy-tailed sampling
-- Hypocoercivity
-- Nonreversible sampling
+- Nonreversible Sampling and MCMC
+- Numerical analysis of algorithms
 
 ### Preprints
 
@@ -29,3 +29,8 @@ working under the supervision of [Prof. Aleksandar Mijatović](https://aleks-mij
 - Email: `firstname.lastname [at] warwick.ac.uk`
 - [ORCID](https://orcid.org/) · [GitHub](https://github.com/)
 -->
+
+<figure class="scenery">
+  <img src="/images/scenery.jpg" alt="Sunset over the lake at Abbey Fields, Kenilworth, with a swan on the water">
+  <figcaption>Abbey Fields, Kenilworth, UK</figcaption>
+</figure>
