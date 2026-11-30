@@ -30,8 +30,6 @@
     {left: '\[', right: '\]', display: true}]});"></script>
 {{- end }}
 
-{{- if eq .Type "digests" }}{{ partial "digests/style.html" . }}{{ end }}
-
 {{- if .Params.noindex }}
 <meta name="robots" content="noindex, nofollow">
 {{- end }}

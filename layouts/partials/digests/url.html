@@ -1,4 +1,0 @@
-{{/* Digest key -> page URL (relative), or "" if no such page. */}}
-{{- $u := "" -}}
-{{- with site.GetPage (printf "/digests/%s" .) }}{{ $u = .RelPermalink }}{{ end -}}
-{{- return $u -}}

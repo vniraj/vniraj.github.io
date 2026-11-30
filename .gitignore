@@ -1,8 +1,6 @@
 public/
 resources/_gen/
 .hugo_build.lock
-inbox/
-__pycache__/
 
 # Claude Code context: kept on this machine only, never committed
 CLAUDE.md

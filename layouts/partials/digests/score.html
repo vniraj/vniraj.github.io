@@ -1,2 +1,0 @@
-{{- $s := int . -}}
-<span class="badge score {{ if ge $s 7 }}s-hi{{ else if ge $s 5 }}s-mid{{ else }}s-lo{{ end }}" title="relevance {{ $s }}/10">{{ $s }}/10</span>
