@@ -3,7 +3,6 @@ theme = "hugo-bearblog"
 
 title = "Vinayak Niraj"
 author = "Vinayak Niraj"
-copyright = "© 2026 Vinayak Niraj"
 locale = "en-GB"
 
 enableRobotsTXT = true
