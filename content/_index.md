@@ -14,7 +14,7 @@ working under the supervision of [Prof. Aleksandar Mijatović](https://aleks-mij
 ### Research interests
 
 - Heavy-tailed sampling
-- Nonreversible Sampling and MCMC
+- Nonreversible Sampling, MCMC and hypocoercivity
 - Numerical analysis of algorithms
 
 ### Preprints
