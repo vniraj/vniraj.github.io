@@ -9,6 +9,8 @@ weight = 1
 Hi! I'm a third-year PhD student at the Department of Statistics at the University of Warwick,
 working under the supervision of [Prof. Aleksandar Mijatović](https://aleks-mijatovic.github.io/index.html).
 
+Contact me at *firstname dot lastname (at) warwick.ac.uk*
+
 <div class="clear"></div>
 
 ### Research interests
