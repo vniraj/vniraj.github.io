@@ -25,11 +25,6 @@ Contact me at *firstname dot lastname (at) warwick.ac.uk*
 
  Links: [Google Scholar](https://scholar.google.co.uk/citations?user=M85shfoAAAAJ) · [LinkedIn](https://www.linkedin.com/in/vinayak-niraj-5bb0291b4/)
 
-<!-- TODO: more links, e.g.
-- Email: `firstname.lastname [at] warwick.ac.uk`
-- [ORCID](https://orcid.org/) · [GitHub](https://github.com/)
--->
-
 <figure class="scenery">
   <img src="/images/scenery.jpg" alt="Sunset over the lake at Abbey Fields, Kenilworth, with a swan on the water">
   <figcaption>Abbey Fields, Kenilworth, UK</figcaption>
