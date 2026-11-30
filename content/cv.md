@@ -21,6 +21,10 @@ weight = 10
 
 {{< publications years="false" >}}
 
+#### Software
+
+ [**supremumstable**](https://github.com/vniraj/supremumstable): Python package for exact simulation of the supremum of a stable process, implementing the algorithm of [González Cázares, Mijatović and Uribe Bravo (2019)](https://arxiv.org/abs/1806.01870)
+
 #### Teaching
 
 Graduate Teaching Assistant, Department of Statistics, University of Warwick:
