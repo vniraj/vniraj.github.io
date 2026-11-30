@@ -4,8 +4,6 @@ menu = "main"
 weight = 1
 +++
 
-<img class="profile" src="/images/pfp2.jpg" alt="Vinayak Niraj">
-
 **PhD student**, Department of Statistics, University of Warwick
 
 Hi! I'm a third-year PhD student at the Department of Statistics at the University of Warwick,
